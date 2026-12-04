@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script>/*__BUILD__-START*/
-window.__BUILD__={ver:"V395",ts:"2026-12-01T19:50:35",src:"update_v395.py",prev:"cbdf200666c3f67ebdaf9a6a04ff63e1",series:"2021-2026"};
+window.__BUILD__={ver:"V422",ts:"2026-12-04T13:13:24",src:"write_products",prev:"500950ad93ef5d27c663d5279bb9529e",series:"2021-2026"};
 (function(){try{console.log("%c JPJ BUILD %c " + window.__BUILD__.ver + " ",
   "background:#12386b;color:#fff;border-radius:3px 0 0 3px;padding:2px 6px;font-weight:600",
   "background:#e8eef7;color:#12386b;border-radius:0 3px 3px 0;padding:2px 6px",
@@ -1532,14 +1532,22 @@ tr.tsect td{background:#f3f4f6;font-weight:600;color:var(--sub);font-size:12px;b
 .ov-area-head{display:flex;align-items:center;gap:20px;margin-bottom:3px;height:16px}
 .ov-area-head .ov-area-cmp{font-size:10.5px;color:var(--sub);white-space:nowrap}
     /*V307CHERY*/
-    #mkt-chery-card .ch-h4{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 6px}
+    #mkt-chery-card .ch-h4{font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px}/*V403 12.5→12，对齐厂家卡*/
     #mkt-chery-card .ch-block{margin-top:16px}
     #mkt-chery-card .ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    /*V411 四图线框 + 字母徽章（与厂家卡同规格）*/
+    #mkt-chery-card .ch-fig{border:1px solid #E4E0D5;border-radius:8px;padding:9px 11px 8px;margin-top:10px;background:#fff}
+    #mkt-chery-card .ch-fig.fig-new{background:#FCFDFF;border-color:#D8E3F2}
+    #mkt-chery-card .ch-fig .ch-h4{margin:0 0 6px}
+    #mkt-chery-card .ch-fig .ch-h4row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;row-gap:2px}
+    #mkt-chery-card .fig-lt{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:4px;background:#1F3A5F;color:#fff;font-size:10px;font-weight:800;margin-right:7px;transform:translateY(-1px)}
+    #mkt-chery-card .ch-fig.fig-new .fig-lt{background:#1F5FA8}
+    #mkt-chery-card .ch-badge{display:inline-block;background:#E8F0FA;color:#1F5FA8;font-size:9.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:7px;transform:translateY(-1px)}
     /*V330 KPI 由 11 → 13 项：列间距 26→20px，中文下保持单行（英文在 V329 起即为两行）*/
     #mkt-chery-card .ch-kpis{display:flex;flex-wrap:wrap;gap:14px 20px;margin:4px 0 10px}
-    #mkt-chery-card .ch-kpi .k{font-size:10px;color:var(--sub);letter-spacing:.2px}
-    #mkt-chery-card .ch-kpi .v{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
-    #mkt-chery-card .ch-kpi .v small{font-size:11px;font-weight:600;color:var(--sub);margin-left:3px}
+    #mkt-chery-card .ch-kpi .k{font-size:9.5px;color:var(--sub);letter-spacing:.2px}/*V403 10→9.5，与厂家卡一致*/
+    #mkt-chery-card .ch-kpi .v{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}/*V403 16→13，对齐厂家卡/demo*/
+    #mkt-chery-card .ch-kpi .v small{font-size:10.5px;font-weight:600;color:var(--sub);margin-left:3px}/*V403 11→10.5*/
     #mkt-chery-card .ch-insight{font-size:12px;color:var(--ink);line-height:1.8;background:var(--panel);border-left:3px solid var(--brand);border-radius:0 6px 6px 0;padding:9px 13px;margin-top:14px}
     #mkt-chery-card .ch-note{font-size:11px;color:var(--sub);line-height:1.75;margin-top:10px}
     /*V309MKR*/
@@ -1549,6 +1557,32 @@ tr.tsect td{background:#f3f4f6;font-weight:600;color:var(--sub);font-size:12px;b
     .ch-leg{display:inline-flex;align-items:baseline;gap:14px;white-space:nowrap;font-size:11px;font-weight:400;color:var(--sub)}
     .ch-leg-i{display:inline-flex;align-items:center;gap:5px}
     .ch-leg-sw{display:inline-block;width:18px;height:0;border-top:2px solid #000;border-radius:1px;transform:translateY(-2px)}
+    /*V420 图例线样改内联 SVG：border-top-style:dashed 在 18px 短线上看不出虚实*/
+    .ch-leg-sv{display:block;flex:none;width:20px;height:8px;overflow:visible}
+    /*V418 图A/B 口径条 + 月度展开面板（Chery 卡与厂家卡共用）*/
+    .mxsc{display:flex;flex-wrap:wrap;gap:4px 7px;margin:0 0 6px}
+    .mxsc .sci{display:inline-flex;align-items:center;gap:5px;background:#FAF9F5;border:1px solid #EEEAE0;border-radius:5px;padding:2px 7px}
+    .mxsc .lb{font-size:9.5px;color:#6B7280;white-space:nowrap}
+    .mxsc .vl{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#1F2329}
+    .mxsc .ex{font-size:9px;color:#A6ACB6;white-space:nowrap}
+    .mxsc .mb{position:relative;width:30px;height:3px;border-radius:2px;background:#E6E1D4;overflow:hidden}
+    .mxsc .mb i{position:absolute;left:0;top:0;height:3px;border-radius:2px;background:#0F6E66;opacity:.5}
+    .mxsc.bl .mb i{background:#1F5FA8;opacity:.45}
+    .mxtg{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:0;border:0;background:none;
+          color:#9AA3AE;font-size:10px;cursor:pointer;font-family:inherit;line-height:1.4}
+    .mxtg:hover{color:#0F6E66}
+    .mxtg svg{transition:transform .15s;flex:none}
+    .mxtg.on svg{transform:rotate(180deg)}
+    /*V419 左右 padding 归零 + column-gap 归零：13 列严格等分 chartArea，
+      首列 78px 与图 A/B 的 layout.padding.left 同宽 → 月份列中心 = 柱心*/
+    .mxp{display:none;margin-top:5px;padding:5px 0 4px;background:#FAF9F5;border:0;box-shadow:inset 0 0 0 1px #EEEAE0;border-radius:5px}
+    .mxp.on{display:block}
+    .mxp-h,.mxp-r{display:grid;grid-template-columns:var(--mxcols,78px repeat(12,minmax(0,1fr)));column-gap:0;align-items:center}
+    .mxp-h{color:#A6ACB6;font-size:8.5px;padding:0 0 2px}
+    .mxp-h span{text-align:center;white-space:nowrap}
+    .mxp-r{padding:1px 0}
+    .mxp-r .lb{font-size:9px;color:#6B7280;line-height:1.15;white-space:normal;overflow:hidden;padding-left:8px;padding-right:4px}
+    .mxp-r .cell{text-align:center;font-size:9px;font-variant-numeric:tabular-nums;color:#3F4652;white-space:nowrap}
     #mkt-maker-cards .ch-h4{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 6px}
     #mkt-maker-cards .ch-block{margin-top:16px}
     #mkt-maker-cards .ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -1594,9 +1628,54 @@ tr.tsect td{background:#f3f4f6;font-weight:600;color:var(--sub);font-size:12px;b
     #mkt-maker-cards .ch-kpi .ksub .sv.k-up,#mkt-chery-card .ch-kpi .ksub .sv.k-up{color:var(--up)}
     #mkt-maker-cards .ch-kpi .ksub .sv.k-dn,#mkt-chery-card .ch-kpi .ksub .sv.k-dn{color:var(--down)}
     #mkt-maker-cards .ch-kpis{gap:10px 10px}
-    #mkt-chery-card .ch-kpis{gap:10px 10px}
+    /*V412 15 项 KPI 压单行（与厂家卡同规格）：nowrap + 两端对齐 + 两档断点，极窄屏内部横滚不换行 */
+    #mkt-chery-card .ch-kpis{flex-wrap:nowrap;gap:4px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+    #mkt-chery-card .ch-kpis::-webkit-scrollbar{display:none}
+    #mkt-chery-card .ch-kpi{flex:0 0 auto;white-space:nowrap;padding:4px 5px}
+    @media (max-width:1380px){#mkt-chery-card .ch-kpis{gap:4px}#mkt-chery-card .ch-kpi{padding:4px 6px}#mkt-chery-card .ch-kpi .v{font-size:12.5px}#mkt-chery-card .ch-kpi .k{font-size:9px}}
+    @media (max-width:1320px){#mkt-chery-card .ch-kpis{gap:3px}#mkt-chery-card .ch-kpi{padding:3px 5px}#mkt-chery-card .ch-kpi .v{font-size:12px}#mkt-chery-card .ch-kpi .k{font-size:8.5px}#mkt-chery-card .ch-kpi .ksub{font-size:9.5px}}
     #mkt-maker-cards .ch-insight{font-size:12px;color:var(--ink);line-height:1.8;background:var(--panel);border-left:3px solid var(--brand);border-radius:0 6px 6px 0;padding:9px 13px;margin-top:14px}
     #mkt-maker-cards .ch-note{font-size:11px;color:var(--sub);line-height:1.75;margin-top:10px}
+    /*V396 四图线框化 + KPI 单行 + 新能源份额图 */
+    #mkt-maker-cards .ch-fig{border:1px solid #E4E0D5;border-radius:8px;padding:9px 11px 8px;margin-top:10px;background:#fff}
+    #mkt-maker-cards .ch-fig.fig-new{background:#FCFDFF;border-color:#D8E3F2}
+    #mkt-maker-cards .ch-fig .ch-h4{margin:0 0 6px}
+    #mkt-maker-cards .ch-fig .ch-h4row{padding-right:0}
+    #mkt-maker-cards .ch-fig .ch-grid{gap:12px}
+    #mkt-maker-cards .fig-lt{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:4px;background:#1F3A5F;color:#fff;font-size:10px;font-weight:800;margin-right:7px;transform:translateY(-1px)}
+    #mkt-maker-cards .ch-fig.fig-new .fig-lt{background:#1F5FA8}
+    #mkt-maker-cards .ch-badge{display:inline-block;background:#E8F0FA;color:#1F5FA8;font-size:9.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:7px;transform:translateY(-1px)}
+    /* KPI 15 项压回单行：nowrap + 两端对齐；极窄屏允许内部横滚，绝不换行 */
+    #mkt-maker-cards .ch-kpis{flex-wrap:nowrap;gap:5px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+    #mkt-maker-cards .ch-kpis::-webkit-scrollbar{display:none}
+    #mkt-maker-cards .ch-kpi{flex:0 0 auto;white-space:nowrap;padding:4px 7px}
+    #mkt-maker-cards .ch-kpi .k{font-size:9.5px}
+    #mkt-maker-cards .ch-kpi .v{font-size:13px}
+    #mkt-maker-cards .ch-kpi.newkv{border-left-color:#1F5FA8;background:#EEF4FB}
+    @media (max-width:1380px){#mkt-maker-cards .ch-kpis{gap:4px}#mkt-maker-cards .ch-kpi{padding:4px 6px}#mkt-maker-cards .ch-kpi .v{font-size:12.5px}#mkt-maker-cards .ch-kpi .k{font-size:9px}}
+    @media (max-width:1320px){#mkt-maker-cards .ch-kpis{gap:3px}#mkt-maker-cards .ch-kpi{padding:3px 5px}#mkt-maker-cards .ch-kpi .v{font-size:12px}#mkt-maker-cards .ch-kpi .k{font-size:8.5px}#mkt-maker-cards .ch-kpi .ksub{font-size:9.5px}}
+    /*V396 跨品牌新能源对比卡 */
+    #mkt-nev-cmp{margin-top:16px}
+    #mkt-nev-cmp .ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:900px){#mkt-nev-cmp .ch-grid{grid-template-columns:1fr}}
+    #mkt-nev-cmp .nev-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+    #mkt-nev-cmp .nev-bar-lb{font-size:11px;color:var(--sub)}
+    #mkt-nev-cmp .nev-bar-hint{font-size:10.5px;color:#98A2B3}
+    #mkt-nev-cmp .nev-seg{display:inline-flex;border:1px solid #DDD8CB;border-radius:6px;overflow:hidden;background:#fff}
+    #mkt-nev-cmp .nev-seg button{border:0;background:#fff;font:inherit;font-size:11px;color:#475569;padding:3px 9px;cursor:pointer;border-right:1px solid #EDE9DE}
+    #mkt-nev-cmp .nev-seg button:last-child{border-right:0}
+    #mkt-nev-cmp .nev-seg button.on{background:#1F3A5F;color:#fff;font-weight:700}
+    #mkt-nev-cmp .nev-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--sub);margin:0 0 4px}
+    #mkt-nev-cmp .nev-leg-i{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+    #mkt-nev-cmp .nev-leg-sw{display:inline-block;width:16px;height:0;border-top:2px solid #000;border-radius:1px;transform:translateY(-2px)}
+    #mkt-nev-cmp .nev-sub{font-size:12.5px;font-weight:700;color:var(--ink);margin:14px 0 4px}
+    /*V403 字号对齐 demo：.ch-h4 / .ch-note 原先没有本卡规则，继承 .card 的 16px 正文
+      → 「BEV 市占率（%）」「份额矩阵…」「口径：…」三处标题/说明全是 16px，与 demo 12/11px 差 4~5px */
+    #mkt-nev-cmp .ch-h4{font-size:12px;font-weight:700;color:var(--ink);margin:0 0 6px}
+    #mkt-nev-cmp .ch-note{font-size:11px;color:var(--sub);line-height:1.75;margin-top:10px}
+    /*V403 三张卡标题统一为 demo 规格（字重 700 / 副标题 11.5px）*/
+    #mkt-nev-cmp h3,#mkt-chery-card h3,#mkt-maker-cards .card h3{font-weight:700}
+    #mkt-nev-cmp h3 .sub,#mkt-chery-card h3 .sub,#mkt-maker-cards .card h3 .sub{font-size:11.5px}
     @media (max-width:900px){#mkt-maker-cards .ch-grid{grid-template-columns:1fr}}
 
     @media (max-width:900px){#mkt-chery-card .ch-grid{grid-template-columns:1fr}}
@@ -2720,15 +2799,24 @@ tr.tsect td{background:#f3f4f6;font-weight:600;color:var(--sub);font-size:12px;b
     <span class="eyebrow" data-i18n="mkt.cheryH">CHERY GROUP · 集团 vs 大盘</span>
     <h3><span data-i18n="mkt.cheryT">Chery 集团（CHERY / O&amp;J / iCAUR）月度销量与市占率走势</span><span class="sub" data-i18n="mkt.cheryS">窗口 = 截至对比期末月的近 12 个月；本区块为固定口径对比，不受上方筛选影响</span></h3>
     <div class="ch-kpis" id="mkt-chery-kpis"></div>
-    <div class="ch-block">
-      <div class="ch-h4 ch-h4row"><span data-i18n="mkt.cheryA">图 A · 集团市占率走势（上）与三品牌月度堆叠销量（下）</span><span class="ch-leg" id="mkt-chery-aleg" style="padding-right:44px"></span></div>
-      <div style="display:flex;flex-direction:column">
-      <div class="chart-box" style="height:170px"><canvas id="c-mkt-cheryAshr"></canvas></div>
-      <div class="chart-box" style="height:330px"><canvas id="c-mkt-cheryA"></canvas></div>
+    <div class="ch-fig">
+      <div class="ch-h4 ch-h4row"><span><span class="fig-lt">A</span><span data-i18n="mkt.cheryA">集团市占率（占乘用车大盘 / SUV 大盘）</span></span><span class="ch-leg" id="mkt-chery-aleg"></span></div>
+      <div class="mxsc" id="mkt-chery-scA"></div>
+      <div class="chart-box" style="height:200px"><canvas id="c-mkt-cheryAshr"></canvas></div>
+      <div id="mkt-chery-xpA"></div>
     </div>
+    <div class="ch-fig fig-new">
+      <div class="ch-h4 ch-h4row"><span><span class="fig-lt">B</span><span data-i18n="mkt.cheryNevT">新能源份额</span><span class="ch-badge" data-i18n="mkt.mkrNew">新增</span></span><span class="ch-leg" id="mkt-chery-nevleg"></span></div>
+      <div class="mxsc bl" id="mkt-chery-scB"></div>
+      <div class="chart-box" style="height:190px"><canvas id="c-mkt-cheryNev"></canvas></div>
+      <div id="mkt-chery-xpB"></div>
     </div>
-    <div class="ch-block">
-      <div class="ch-h4" data-i18n="mkt.cheryB">图 B · 同比 / 环比增速对比（小多倍）</div>
+    <div class="ch-fig">
+      <div class="ch-h4 ch-h4row"><span><span class="fig-lt">C</span><span data-i18n="mkt.cheryC">三品牌月度销量</span></span><span class="ch-leg" id="mkt-chery-cleg"></span></div>
+      <div class="chart-box" style="height:232px"><canvas id="c-mkt-cheryA"></canvas></div>
+    </div>
+    <div class="ch-fig">
+      <div class="ch-h4 ch-h4row"><span><span class="fig-lt">D</span><span data-i18n="mkt.cheryB">同比 / 环比增速对比（小多倍）</span></span></div>
       <div class="ch-grid">
         <div><div class="ch-h4 ch-h4row"><span data-i18n="mkt.cheryByoy">同比 YoY（%）</span><span class="ch-bstat" id="mkt-chery-yoy"></span></div><div class="chart-box"><canvas id="c-mkt-cheryB1"></canvas></div></div>
         <div><div class="ch-h4" data-i18n="mkt.cheryBmom">环比 MoM（%）</div><div class="chart-box"><canvas id="c-mkt-cheryB2"></canvas></div></div>
@@ -2741,6 +2829,9 @@ tr.tsect td{background:#f3f4f6;font-weight:600;color:var(--sub);font-size:12px;b
   <!--V309MKR:START-->
   <div id="mkt-maker-cards"></div>
   <!--V309MKR:END-->
+  <!--V396NEVCMP:START-->
+  <div id="mkt-nev-cmp" class="card" style="display:none"></div>
+  <!--V396NEVCMP:END-->
 </div>
 
 
@@ -4215,21 +4306,26 @@ zh: {
   'mkt.cWater':'市场同比拆解（瀑布图）', 'mkt.cWaters':'基准期总量 → 各品牌贡献 → 对比期总量',
   'mkt.cCmp':'期间对比（分组柱）', 'mkt.cCmps':'基准期 vs 对比期 Top12，销量标签上方显示同比%',
   'mkt.cheryH':'CHERY GROUP · 集团 vs 大盘', 'mkt.cheryT':'Chery 集团（CHERY / O&J / iCAUR）月度销量与市占率走势', 'mkt.cheryS':'窗口 = 截至对比期末月的近 12 个月；本区块为固定口径对比，不受上方筛选影响',
-  'mkt.cheryA':'图 A · 集团市占率走势（上）与三品牌月度堆叠销量（下）', 'mkt.cheryB':'图 B · 同比 / 环比增速对比（小多倍）', 'mkt.cheryByoy':'同比 YoY（%）', 'mkt.cheryBmom':'环比 MoM（%）', 
+  'mkt.cheryA':'集团市占率（占乘用车大盘 / SUV 大盘）', 'mkt.cheryC':'三品牌月度销量', 'mkt.cheryNevT':'新能源份额', 'mkt.cheryB':'同比 / 环比增速对比（小多倍）', 'mkt.cheryByoy':'同比 YoY（%）', 'mkt.cheryBmom':'环比 MoM（%）', 
   'mkt.cheryChery':'CHERY', 'mkt.cheryOJ':'O&J', 'mkt.cheryIcaur':'iCAUR', 'mkt.cheryGrp':'Chery 集团', 'mkt.cheryMkt':'乘用车大盘', 'mkt.cherySuv':'SUV 大盘',
   'mkt.cheryAxisG':'集团销量（辆）', 'mkt.cheryAxisM':'集团市占率（%）', 'mkt.cheryUnit':'辆', 'mkt.cheryYoyT':'同比 %', 'mkt.cheryMomT':'环比 %', 'mkt.cheryShare':'份额 %',
-  'mkt.cheryShrMkt':'集团占乘用车大盘', 'mkt.cheryShrSuv':'集团占 SUV 大盘', 'mkt.cheryGrpTot':'集团合计', 'mkt.cheryToyota':'Toyota', 'mkt.cheryHonda':'Honda',
-  'mkt.cheryKWinG':'窗口累计 · 集团', 'mkt.cheryKWinM':'窗口累计 · 大盘', 'mkt.cheryKWinS':'窗口累计 · SUV', 'mkt.cheryKYtdG':'YTD · 集团', 'mkt.cheryKYtdM':'YTD · 大盘', 'mkt.cheryKYtdS':'YTD · SUV', 'mkt.cheryKYtdShrM':'YTD · 占大盘', 'mkt.cheryKYtdShrS':'YTD · 占 SUV', 'mkt.cheryKLastG':'最新月 · 集团', 'mkt.cheryKLastYoy':'最新月 · 集团同比', 'mkt.cheryKLastMom':'最新月 · 集团环比', 'mkt.cheryKShrMkt':'最新月 · 占大盘', 'mkt.cheryKShrSuv':'最新月 · 占 SUV', 'mkt.ksubYoy':'同比', 'mkt.ksubShr':'份额同比',
+  'mkt.cheryShrMkt':'乘用车市占率', 'mkt.cheryShrSuv':'SUV市占率', 'mkt.cheryGrpTot':'集团合计', 'mkt.cheryToyota':'Toyota', 'mkt.cheryHonda':'Honda',
+  'mkt.cheryKWinG':'窗口累计 · 集团', 'mkt.cheryKWinM':'窗口累计 · 大盘', 'mkt.cheryKWinS':'窗口累计 · SUV', 'mkt.cheryKYtdG':'YTD · 集团', 'mkt.cheryKYtdM':'YTD · 大盘', 'mkt.cheryKYtdS':'YTD · SUV', 'mkt.cheryKYtdShrM':'YTD · 占大盘', 'mkt.cheryKYtdShrS':'YTD · 占 SUV', 'mkt.cheryKLastG':'最新月 · 集团', 'mkt.cheryKLastYoy':'最新月 · 集团同比', 'mkt.cheryKLastMom':'最新月 · 集团环比', 'mkt.cheryKShrMkt':'最新月 · 占大盘', 'mkt.cheryKShrSuv':'最新月 · 占 SUV', 'mkt.cheryKShrBev':'最新月 · 占 BEV', 'mkt.cheryKShrNev':'最新月 · 占 NEV', 'mkt.ksubYoy':'同比', 'mkt.ksubShr':'份额同比',
   'mkt.cheryIns':'窗口 <b>{range}</b>：集团累计 <b>{g}</b> 辆（大盘 {m}、SUV {s}），占乘用车大盘 <b>{sg}%</b>、占 SUV 大盘 <b>{ss}%</b>。最新月 {lm} 集团 <b>{lv}</b> 辆，同比 <b>{ly}</b>、环比 <b>{lq}</b>。',
   'mkt.cheryN':'口径：CHERY / O&J / iCAUR 按 JPJ 注册口径（含全部燃料与车身类型）；SUV 大盘 = 全市场 SUV 类型合计；乘用车大盘 = 全市场合计。YTD = 最新月所属自然年 1 月至最新月的累计。YTD 占比 = 该年度累计 ÷ 同期大盘（或 SUV 大盘）累计。同比 = 去年同月，环比 = 上月，均按自然月不做工作日调整。',
-  'mkt.mkrS':'窗口 = 截至对比期末月的近 12 个月；固定口径，仅由厂家勾选驱动', 'mkt.mkrA':'图 A · 品牌市占率走势（上）与品牌月度销量（下）', 'mkt.mkrT':'月度销量与市占率走势', 'mkt.mkrYoyWin':'窗口同比', 'mkt.mkrYoyYtd':'YTD同比', 'mkt.mkrB':'图 B · 同比 / 环比增速对比（小多倍：品牌 / 乘用车大盘 / SUV 大盘）',
-  'mkt.mkrShrMkt':'品牌占乘用车大盘', 'mkt.mkrShrSuv':'品牌占 SUV 大盘', 'mkt.mkrNoSuv':'该品牌在售不含 SUV，仅显示乘用车大盘市占率',
-  'mkt.mkrTotal':'厂家总销量', 'mkt.other':'其他', 'mkt.mkrMore':'口径说明与洞察',
-  'mkt.mkrKWinB':'窗口累计 · 品牌', 'mkt.mkrKYtdB':'YTD · 品牌', 'mkt.mkrKLastB':'最新月 · 品牌', 'mkt.mkrKLastYoy':'最新月 · 品牌同比', 'mkt.mkrKLastMom':'最新月 · 品牌环比', 'mkt.mkrKShrMkt':'最新月 · 占大盘', 'mkt.mkrKShrSuv':'最新月 · 占 SUV',
+  'mkt.mkrS':'窗口 = 截至对比期末月的近 12 个月；固定口径，仅由厂家勾选驱动', 'mkt.mkrA':'乘用车大盘&SUV大盘市占率', 'mkt.mkrNev':'新能源份额', 'mkt.mkrNew':'新增', 'mkt.mkrStk':'品牌月度销量', 'mkt.mkrT':'月度销量与市占率走势', 'mkt.mkrYoyWin':'窗口同比', 'mkt.mkrYoyYtd':'YTD同比', 'mkt.mkrB':'同比 / 环比增速对比（小多倍：品牌 / 乘用车大盘 / SUV 大盘）',
+  'mkt.nevCmpT':'新能源市占率 · 跨品牌对比', 'mkt.nevCmpS':'窗口 = 截至对比期末月的近 12 个月；按窗口内新能源销量取前 N；分母恒为全市场', 'mkt.nevCmpScope':'对比范围', 'mkt.nevCmpTop':'Top {n}', 'mkt.nevCmpAll':'全部（跟随筛选）', 'mkt.nevCmpHint':'Top N 恒按全市场窗口新能源销量排序；「全部」只显示勾选厂家，最多 12 个品牌', 'mkt.nevCmpBev':'BEV 市占率（%）', 'mkt.nevCmpNev':'NEV 市占率（%）', 'mkt.nevCmpBub':'份额矩阵 · x = BEV 份额、y = NEV 份额、气泡大小 = 窗口新能源销量（标注：品牌 + 销量）', 'mkt.nevCmpEmpty':'所选厂家窗口内均无新能源（HEV+BEV+PHEV）注册，无法计算份额。', 'mkt.nevCmpN':'口径：BEV 市占率 = 该品牌当月 BEV ÷ 全市场当月 BEV；NEV 市占率 = 该品牌当月（HEV+BEV+PHEV）÷ 全市场当月 NEV。分母恒为全市场，不受上方厂家/燃料/车型筛选影响；排名按窗口内 NEV 销量降序。', 'mkt.nevCmpNP':'窗口 NEV：{v} 辆',
+  'mkt.mxExpand':'展开月度数据', 'mkt.mxCollapse':'收起月度数据', 'mkt.mxBrandTot':'品牌总量', 'mkt.mxGrpTot':'集团总量',
+  'mkt.mxBrandNev':'品牌新能源', 'mkt.mxGrpNev':'集团新能源', 'mkt.mxMktBev':'BEV 大盘', 'mkt.mxMktNev':'NEV 大盘',
+  'mkt.mxBarTot':'品牌月度总量', 'mkt.mxBarGrp':'集团月度总量', 'mkt.mkrShrMkt':'乘用车市占率', 'mkt.mkrShrSuv':'SUV市占率', 'mkt.mkrNoSuv':'该品牌在售不含 SUV，仅显示乘用车大盘市占率',
+  'mkt.mkrBevShr':'BEV 市占率', 'mkt.mkrNevShr':'NEV 市占率（NEV＝HEV+BEV+PHEV+REEV）', 'mkt.mkrMktBev':'全市场 BEV 月销（右轴）', 'mkt.mkrTotal':'厂家总销量', 'mkt.other':'其他', 'mkt.mkrMore':'口径说明与洞察',
+  'mkt.mkrKWinB':'窗口 · 品牌', 'mkt.mkrKYtdB':'YTD · 品牌', 'mkt.mkrKLastB':'最新月 · 品牌', 'mkt.mkrKLastYoy':'最新月 · 同比', 'mkt.mkrKLastMom':'最新月 · 环比', 'mkt.mkrKShrMkt':'最新月 · 占大盘', 'mkt.mkrKShrSuv':'最新月 · 占 SUV', 'mkt.mkrKShrBev':'最新月 · 占 BEV', 'mkt.mkrKShrNev':'最新月 · 占 NEV',
   'mkt.mkrIns':'窗口 <b>{range}</b>：{m} 累计 <b>{g}</b> 辆（乘用车大盘 {mm}），占乘用车大盘 <b>{sg}%</b>。最新月 {lm} {m} <b>{lv}</b> 辆，同比 <b>{ly}</b>、环比 <b>{lq}</b>。',
   'mkt.mkrInsSuv':'窗口 <b>{range}</b>：{m} 累计 <b>{g}</b> 辆（乘用车大盘 {mm}、SUV 大盘 {s}），占乘用车大盘 <b>{sg}%</b>、占 SUV 大盘 <b>{ss}%</b>。最新月 {lm} {m} <b>{lv}</b> 辆，同比 <b>{ly}</b>、环比 <b>{lq}</b>。',
   'mkt.mkrTrunc':'勾选厂家 {t} 个，超过上限，仅显示窗口累计销量前 {n} 个',
-  'mkt.mkrN':'口径：品牌销量按 JPJ 注册口径（含全部燃料与车身类型）；SUV 大盘 = 全市场 SUV 类型合计；乘用车大盘 = 全市场合计。SUV 市占率线仅在该品牌窗口内 SUV 注册量大于 0 时显示。YTD = 最新月所属自然年 1 月至最新月的累计。YTD 占比 = 该年度累计 ÷ 同期大盘（或 SUV 大盘）累计。同比 = 去年同月，环比 = 上月，均按自然月不做工作日调整。',
+  'mkt.mkrDefView':'默认视图：Chery 集团全品牌 + 乘用车 Top 10（共 {n} 个）· 可在上方「厂家」筛选中增减',
+  'mkt.mkrInsNev':'新能源：窗口内 BEV <b>{nv1}</b> 辆、PHEV+HEV <b>{nv2}</b> 辆，合计占全市场 NEV 的 <b>{nvs}%</b>；最新月 {lm} 占全市场 BEV <b>{lb}%</b>、占全市场 NEV <b>{ln}%</b>。',
+  'mkt.mkrN':'口径：品牌销量按 JPJ 注册口径（含全部燃料与车身类型）；<b>BEV 市占率 = 该品牌当月 BEV ÷ 全市场当月 BEV；NEV 市占率 = 该品牌当月（HEV+BEV+PHEV）÷ 全市场当月 NEV</b>，分母恒为全市场，不受上方厂家/燃料筛选影响；SUV 大盘 = 全市场 SUV 类型合计；乘用车大盘 = 全市场合计。SUV 市占率线仅在该品牌窗口内 SUV 注册量大于 0 时显示。YTD = 最新月所属自然年 1 月至最新月的累计。YTD 占比 = 该年度累计 ÷ 同期大盘（或 SUV 大盘）累计。同比 = 去年同月，环比 = 上月，均按自然月不做工作日调整。',
 
   'mkt.maker':'品牌', 'mkt.rank':'排名', 'mkt.price':'价格', 'mkt.len':'车长', 'mkt.count':'车型数',
   'mkt.models':'车型', 'mkt.max':'最大', 'mkt.med':'中位', 'mkt.min':'最小',
@@ -4445,21 +4541,26 @@ en: {
   'mkt.cWater':'Market YoY Decomposition (Waterfall)', 'mkt.cWaters':'base total → per-maker contribution → compare total',
   'mkt.cCmp':'Period Compare (Grouped bars)', 'mkt.cCmps':'base vs compare Top12, YoY% above sales label',
   'mkt.cheryH':'CHERY GROUP · Group vs Market', 'mkt.cheryT':'Chery Group (CHERY / O&J / iCAUR) Monthly Sales & Market-Share Trend', 'mkt.cheryS':'Window = trailing 12 months ending at the compare-period end month; this block uses a fixed basis and is not affected by the filters above',
-  'mkt.cheryA':'Chart A · Group market share (top) and brand stacked monthly sales (bottom)', 'mkt.cheryB':'Chart B · YoY / MoM growth comparison (small multiples)', 'mkt.cheryByoy':'YoY (%)', 'mkt.cheryBmom':'MoM (%)', 
+  'mkt.cheryA':'Group market share (of market / of SUV)', 'mkt.cheryC':'Brand monthly sales', 'mkt.cheryNevT':'New-energy share', 'mkt.cheryB':'YoY / MoM growth comparison (small multiples)', 'mkt.cheryByoy':'YoY (%)', 'mkt.cheryBmom':'MoM (%)', 
   'mkt.cheryChery':'CHERY', 'mkt.cheryOJ':'O&J', 'mkt.cheryIcaur':'iCAUR', 'mkt.cheryGrp':'Chery Group', 'mkt.cheryMkt':'Passenger-car market', 'mkt.cherySuv':'SUV market',
   'mkt.cheryAxisG':'Group sales (units)', 'mkt.cheryAxisM':'Group market share (%)', 'mkt.cheryUnit':'units', 'mkt.cheryYoyT':'YoY %', 'mkt.cheryMomT':'MoM %', 'mkt.cheryShare':'Share %',
-  'mkt.cheryShrMkt':'Group share of market', 'mkt.cheryShrSuv':'Group share of SUV market', 'mkt.cheryGrpTot':'Group total', 'mkt.cheryToyota':'Toyota', 'mkt.cheryHonda':'Honda',
-  'mkt.cheryKWinG':'Window · Group', 'mkt.cheryKWinM':'Window · Market', 'mkt.cheryKWinS':'Window · SUV', 'mkt.cheryKYtdG':'YTD · Group', 'mkt.cheryKYtdM':'YTD · Market', 'mkt.cheryKYtdS':'YTD · SUV', 'mkt.cheryKYtdShrM':'YTD · of market', 'mkt.cheryKYtdShrS':'YTD · of SUV', 'mkt.cheryKLastG':'Latest · Group', 'mkt.cheryKLastYoy':'Latest · Group YoY', 'mkt.cheryKLastMom':'Latest · Group MoM', 'mkt.cheryKShrMkt':'Latest · of mkt', 'mkt.cheryKShrSuv':'Latest · of SUV', 'mkt.ksubYoy':'YoY', 'mkt.ksubShr':'vs LY',
+  'mkt.cheryShrMkt':'Market share', 'mkt.cheryShrSuv':'SUV share', 'mkt.cheryGrpTot':'Group total', 'mkt.cheryToyota':'Toyota', 'mkt.cheryHonda':'Honda',
+  'mkt.cheryKWinG':'Window · Group', 'mkt.cheryKWinM':'Window · Market', 'mkt.cheryKWinS':'Window · SUV', 'mkt.cheryKYtdG':'YTD · Group', 'mkt.cheryKYtdM':'YTD · Market', 'mkt.cheryKYtdS':'YTD · SUV', 'mkt.cheryKYtdShrM':'YTD · of market', 'mkt.cheryKYtdShrS':'YTD · of SUV', 'mkt.cheryKLastG':'Latest · Group', 'mkt.cheryKLastYoy':'Latest · Group YoY', 'mkt.cheryKLastMom':'Latest · Group MoM', 'mkt.cheryKShrMkt':'Latest · of mkt', 'mkt.cheryKShrSuv':'Latest · of SUV', 'mkt.cheryKShrBev':'Latest · of BEV', 'mkt.cheryKShrNev':'Latest · of NEV', 'mkt.ksubYoy':'YoY', 'mkt.ksubShr':'vs LY',
   'mkt.cheryIns':'Window <b>{range}</b>: group total <b>{g}</b> units (market {m}, SUV {s}), <b>{sg}%</b> of the passenger-car market and <b>{ss}%</b> of the SUV market. In the latest month <b>{lm}</b> the group sold <b>{lv}</b> units, <b>{ly}</b> YoY and <b>{lq}</b> MoM.',
   'mkt.cheryN':'Basis: CHERY / O&J / iCAUR from JPJ registrations (all fuels and body types); SUV market = all SUV-type registrations; passenger-car market = all registrations. YTD = cumulative for the calendar year of the latest month (Jan through latest month). YTD share = that total divided by the same-period market (or SUV market) total. YoY = same month last year, MoM = previous month, calendar months without working-day adjustment.',
-  'mkt.mkrS':'Window = trailing 12 months ending at the compare-period end month; fixed basis, driven only by the maker selection', 'mkt.mkrA':'Chart A · Brand market share (top) and brand monthly sales (bottom)', 'mkt.mkrT':'Monthly Sales & Market-Share Trend', 'mkt.mkrYoyWin':'Window YoY', 'mkt.mkrYoyYtd':'YTD YoY', 'mkt.mkrB':'Chart B · YoY / MoM growth comparison (small multiples: brand / passenger-car market / SUV market)',
-  'mkt.mkrShrMkt':'Brand share of market', 'mkt.mkrShrSuv':'Brand share of SUV market', 'mkt.mkrNoSuv':'no SUV on sale for this brand, only the passenger-car market share is shown',
-  'mkt.mkrTotal':'Maker total', 'mkt.other':'Others', 'mkt.mkrMore':'Basis & insight',
-  'mkt.mkrKWinB':'Window · Brand', 'mkt.mkrKYtdB':'YTD · Brand', 'mkt.mkrKLastB':'Latest · Brand', 'mkt.mkrKLastYoy':'Latest · Brand YoY', 'mkt.mkrKLastMom':'Latest · Brand MoM', 'mkt.mkrKShrMkt':'Latest · of mkt', 'mkt.mkrKShrSuv':'Latest · of SUV',
+  'mkt.mkrS':'Window = trailing 12 months ending at the compare-period end month; fixed basis, driven only by the maker selection', 'mkt.mkrA':'Passenger-car & SUV market share', 'mkt.mkrNev':'New-energy share', 'mkt.mkrNew':'NEW', 'mkt.mkrStk':'Brand monthly sales', 'mkt.mkrT':'Monthly Sales & Market-Share Trend', 'mkt.mkrYoyWin':'Window YoY', 'mkt.mkrYoyYtd':'YTD YoY', 'mkt.mkrB':'YoY / MoM growth comparison (small multiples: brand / passenger-car market / SUV market)',
+  'mkt.nevCmpT':'New-energy share · cross-brand', 'mkt.nevCmpS':'Window = trailing 12 months ending at the compare-period end month; top N by new-energy volume; denominators are the whole market', 'mkt.nevCmpScope':'Scope', 'mkt.nevCmpTop':'Top {n}', 'mkt.nevCmpAll':'All (follow filter)', 'mkt.nevCmpHint':'Top N always ranks the whole market by window NEV volume; "All" shows only the selected makers, at most 12 brands', 'mkt.nevCmpBev':'BEV share (%)', 'mkt.nevCmpNev':'NEV share (%)', 'mkt.nevCmpBub':'Share matrix · x = BEV share, y = NEV share, bubble = window NEV volume (label: brand + volume)', 'mkt.nevCmpEmpty':'None of the selected makers had new-energy (HEV+BEV+PHEV) registrations in the window.', 'mkt.nevCmpN':'Basis: BEV share = brand BEV ÷ market BEV in the same month; NEV share = brand (HEV+BEV+PHEV) ÷ market NEV. Denominators are always the whole market and unaffected by the maker/fuel/type filters above; ranking is by window NEV volume.', 'mkt.nevCmpNP':'Window NEV: {v} units',
+  'mkt.mxExpand':'Show monthly data', 'mkt.mxCollapse':'Hide monthly data', 'mkt.mxBrandTot':'Brand total', 'mkt.mxGrpTot':'Group total',
+  'mkt.mxBrandNev':'Brand NEV', 'mkt.mxGrpNev':'Group NEV', 'mkt.mxMktBev':'Market BEV', 'mkt.mxMktNev':'Market NEV',
+  'mkt.mxBarTot':'Brand monthly total', 'mkt.mxBarGrp':'Group monthly total', 'mkt.mkrShrMkt':'Market share', 'mkt.mkrShrSuv':'SUV share', 'mkt.mkrNoSuv':'no SUV on sale for this brand, only the passenger-car market share is shown',
+  'mkt.mkrBevShr':'BEV share', 'mkt.mkrNevShr':'NEV share (NEV = HEV+BEV+PHEV+REEV)', 'mkt.mkrMktBev':'Market BEV volume (right axis)', 'mkt.mkrTotal':'Maker total', 'mkt.other':'Others', 'mkt.mkrMore':'Basis & insight',
+  'mkt.mkrKWinB':'Window · Brand', 'mkt.mkrKYtdB':'YTD · Brand', 'mkt.mkrKLastB':'Latest · Brand', 'mkt.mkrKLastYoy':'Latest · YoY', 'mkt.mkrKLastMom':'Latest · MoM', 'mkt.mkrKShrMkt':'Latest · of mkt', 'mkt.mkrKShrSuv':'Latest · of SUV', 'mkt.mkrKShrBev':'Latest · of BEV', 'mkt.mkrKShrNev':'Latest · of NEV',
   'mkt.mkrIns':'Window <b>{range}</b>: {m} total <b>{g}</b> units (passenger-car market {mm}), <b>{sg}%</b> of the passenger-car market. In the latest month <b>{lm}</b> {m} sold <b>{lv}</b> units, <b>{ly}</b> YoY and <b>{lq}</b> MoM.',
   'mkt.mkrInsSuv':'Window <b>{range}</b>: {m} total <b>{g}</b> units (passenger-car market {mm}, SUV market {s}), <b>{sg}%</b> of the passenger-car market and <b>{ss}%</b> of the SUV market. In the latest month <b>{lm}</b> {m} sold <b>{lv}</b> units, <b>{ly}</b> YoY and <b>{lq}</b> MoM.',
+  'mkt.mkrInsNev':'New energy: in the window BEV <b>{nv1}</b> units, PHEV+HEV <b>{nv2}</b> units, together <b>{nvs}%</b> of the market NEV; in the latest month {lm} <b>{lb}%</b> of market BEV and <b>{ln}%</b> of market NEV.',
   'mkt.mkrTrunc':'{t} makers selected; only the top {n} by window total sales are shown',
-  'mkt.mkrN':'Basis: brand sales from JPJ registrations (all fuels and body types); SUV market = all SUV-type registrations; passenger-car market = all registrations. The SUV share line appears only when the brand had SUV registrations within the window. YTD = cumulative for the calendar year of the latest month (Jan through latest month). YTD share = that total divided by the same-period market (or SUV market) total. YoY = same month last year, MoM = previous month, calendar months without working-day adjustment.',
+  'mkt.mkrDefView':'Default view: all Chery Group brands + passenger-car Top 10 ({n} in total) · adjust via the Maker filter above',
+  'mkt.mkrN':'Basis: brand sales from JPJ registrations (all fuels and body types); <b>BEV share = brand BEV ÷ market BEV in the same month; NEV share = brand (HEV+BEV+PHEV) ÷ market NEV</b>, denominators are always the whole market and are not affected by the maker/fuel filters above; SUV market = all SUV-type registrations; passenger-car market = all registrations. The SUV share line appears only when the brand had SUV registrations within the window. YTD = cumulative for the calendar year of the latest month (Jan through latest month). YTD share = that total divided by the same-period market (or SUV market) total. YoY = same month last year, MoM = previous month, calendar months without working-day adjustment.',
 
   'mkt.maker':'Maker', 'mkt.rank':'Rank', 'mkt.price':'Price', 'mkt.len':'Length', 'mkt.count':'Models',
   'mkt.models':'models', 'mkt.max':'Max', 'mkt.med':'Median', 'mkt.min':'Min',
@@ -4793,6 +4894,11 @@ document.addEventListener('click', () => document.querySelectorAll('.msel-pop.op
 
 Chart.register(ChartDataLabels);
 Chart.defaults.set('plugins.datalabels', {display:false});
+/*V413/V414 性能保护：全站 60+ 张图若同时跑 400ms 入场动画，在 Retina 上会连续占满主线程，
+  叠加多个页面后浏览器会报 Page Unresponsive。只关入场动画即可（纯渲染层，不影响数据与布局）。
+  ⛔ 不要设 Chart.defaults.resizeDelay：延迟的 resize 会打到已 destroy 的 chart 上，
+     实测切 tab 时 4 张图渲染中断（afterDatasetsDraw → draw() 读 undefined.length / ownerDocument null）。*/
+Chart.defaults.animation = false;
 
 // ---------- derived lookup maps (rebuilt on data refresh) ----------
 let allYms, byCat, ymTotals, years, DICT, CUBE, CUBE_M, CUBE_MD, MODEL_MAKER, MCTR, ORDER, MODEL_PRICE, MODEL_LENGTH, MODEL_TYPE, LAST12, L12IDX;
@@ -12217,10 +12323,33 @@ function exportTrendCsv(){
 
 // ================= V307: Chery 集团（CHERY / O&J / iCAUR）vs 乘用车大盘 / SUV 大盘 =================
 const CHERY_GRP_BRANDS = ['CHERY','O&J','iCAUR'];
-const CHERY_COLOR = {chery:'#0f4c81', oj:'#e07b39', icaur:'#4aa3b8',
+const CHERY_COLOR = {chery:'#0B3F3B', oj:'#248A80', icaur:'#7EC4BA', /*V403 三品牌堆叠改墨绿单色阶，与厂家卡图 C 同族*/
                      grp:'#036B66', mkt:'#8a7a5e', suv:'#8B2635', toyota:'#7048a8', honda:'#8A8F98' /*V307F 灰色*/}; /*V307D*/
 function cheryLbl(ym){ return (ym%100)+"'"+(Math.floor(ym/100)+'').slice(2); }
 /* 窗口 = 截至 anchorYm 的近 12 个有数据月份；anchorYm 缺省取最新月 */
+/*V411 集团新能源：CHERY + O&J + iCAUR 的 BEV / NEV（NEV=HEV+BEV+PHEV），分母取全市场
+   —— 与厂家卡图 B 完全同口径；CUBE 只遍历一次，市场分母复用 mkrNewMaps() 的缓存 */
+let CHERY_NEV_M = null;
+function cheryNevOf(ym){
+  if(!CHERY_NEV_M){
+    const F=DICT.fuel;
+    const ids=new Set(CHERY_GRP_BRANDS.map(n=>DICT.maker.indexOf(n)).filter(i=>i>=0));
+    const m=new Map();
+    for(const [y,mi,ti,fi,ci,n] of CUBE){
+      const k=nevKind(F[fi]);            /*V420 BEV/PHEV/HEV/REEV 统一判 NEV*/
+      if(!k) continue;
+      if(!ids.has(mi)) continue;
+      let o=m.get(y); if(!o){o={bev:0,phev:0,hev:0,reev:0,nev:0}; m.set(y,o);}
+      o[k]+=n; o.nev+=n;
+    }
+    CHERY_NEV_M=m;
+  }
+  mkrNewMaps();
+  const c=CHERY_NEV_M.get(ym)||{bev:0,phev:0,hev:0,reev:0,nev:0};
+  const mk=MKT_NEW_CACHE.get(ym)||{bev:0,phev:0,hev:0,reev:0,nev:0};
+  return {bev:c.bev, phev:c.phev||0, hev:c.hev||0, reev:c.reev||0, nev:c.nev,
+          mBev:mk.bev, mNev:mk.nev || (mk.bev+mk.phev+mk.hev+(mk.reev||0))};
+}
 function mktCheryWindow(anchorYm){
   const yms = [...(allYms||[])].sort((a,b)=>a-b);
   if(!yms.length) return null;
@@ -12237,8 +12366,10 @@ function mktCheryWindow(anchorYm){
     const ty = byCat.type.get(ym) || new Map();
     let gt=0; const g={};
     for(const b of CHERY_GRP_BRANDS){ const v = mk.get(b)||0; g[b]=v; gt+=v; }
+    const nw = cheryNevOf(ym);   /*V411 新能源分子/分母*/
     return {chery:g['CHERY'], oj:g['O&J'], icaur:g['iCAUR'], grp:gt,
             mkt: ymTotals.get(ym)||0, suv: ty.get('SUV')||0,
+            bev:nw.bev, phev:nw.phev, hev:nw.hev, reev:nw.reev, nev:nw.nev, mBev:nw.mBev, mNev:nw.mNev,
             toyota: mk.get('Toyota')||0, honda: mk.get('Honda')||0}; /*V307D*/
   };
   const prevYm = ym => (ym%100)>1 ? ym-1 : (Math.floor(ym/100)-1)*100+12;
@@ -12251,7 +12382,9 @@ function mktCheryWindow(anchorYm){
       grpYoY:pct(cur.grp,l.grp), mktYoY:pct(cur.mkt,l.mkt), suvYoY:pct(cur.suv,l.suv),
       toyotaYoY:pct(cur.toyota,l.toyota), hondaYoY:pct(cur.honda,l.honda), /*V307D*/
       shrMkt: cur.mkt>0 ? cur.grp/cur.mkt*100 : null,
-      shrSuv: cur.suv>0 ? cur.grp/cur.suv*100 : null
+      shrSuv: cur.suv>0 ? cur.grp/cur.suv*100 : null,
+      shrBev: cur.mBev>0 ? cur.bev/cur.mBev*100 : null,   /*V411 图 B*/
+      shrNev: cur.mNev>0 ? cur.nev/cur.mNev*100 : null
     });
   });
   /*V329 YTD：最新月所属自然年 1 月至最新月的累计销量（与市场 tab 的 YTD 口径一致）*/
@@ -12306,27 +12439,51 @@ function renderMktChery(anchorYm){
   const lineDL = (color, align)=>({display:true, anchor:'end', align:align, color:color, font:{size:9, weight:'bold'},
                  backgroundColor:'rgba(255,255,255,.75)', borderRadius:2, padding:1,
                  formatter:v=>v==null?null:v.toFixed(1)+'%'}); /*V327*/ /*V307C*/
-  var cheryAleg=document.getElementById('mkt-chery-aleg'); if(cheryAleg) cheryAleg.innerHTML=chLegHtml([['#8A8F98',false,T('mkt.cheryShrMkt')],['#8B2635',true,T('mkt.cheryShrSuv')]]); /*V309E*/
+  var _cleg=document.getElementById('mkt-chery-cleg');
+  if(_cleg) _cleg.innerHTML = [[T('mkt.cheryChery'),CHERY_COLOR.chery],[T('mkt.cheryOJ'),CHERY_COLOR.oj],[T('mkt.cheryIcaur'),CHERY_COLOR.icaur]]
+    .map(function(it){ return '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+it[1]+'"></span>'+it[0]+'</span>'; }).join(''); /*V411 柱图例搬到标题行*/
+  var cheryAleg=document.getElementById('mkt-chery-aleg'); if(cheryAleg) cheryAleg.innerHTML=chLegHtml([['#0F6E66',false,T('mkt.cheryShrMkt')],[MKR_COLORS.shrSuv,true,T('mkt.cheryShrSuv')]])
+    + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.mktBar+';box-shadow:inset 0 0 0 1px #D5CFBE"></span>'+T('mkt.mxBarGrp')+'</span>';/*V403 大盘线改品牌绿*/ /*V309E*/
   destroyChart('c-mkt-cheryAshr');
+  const barArr = rows.map(r=>r.grp);
+  const barMax = Math.max.apply(null, barArr.concat([1]));
+  const band = mxNiceBand(barMax);
   const _sv=rows.flatMap(r=>[r.shrMkt,r.shrSuv]).filter(v=>v!=null&&isFinite(v)); /*V309G 纵轴自适应*/
-  const _sMax=_sv.length?Math.max(..._sv):100, _sMin=_sv.length?Math.min(..._sv):0;
-  const _sPad=Math.max((_sMax-_sMin)*0.25,_sMax*0.18,2);
-  const _sLo=Math.max(0,_sMin-_sPad), _sHi=_sMax+_sPad;
+  const _sMax=_sv.length?Math.max.apply(null,_sv):1, _sMin=_sv.length?Math.min.apply(null,_sv):0;
+  const _ax = mxLineAxis(_sMin, _sMax, barMax/band.m, 0.15);   /*V418 线轴下界压在柱顶之上*/
+  destroyChart('c-mkt-cheryAshr');
   charts['c-mkt-cheryAshr'] = new Chart(document.getElementById('c-mkt-cheryAshr'), {
-    type:'line',
+    plugins:[mxBarMid],   /*V420 柱内居中量值（与图B 同一套插件）*/
     data:{labels:labels, datasets:[
-      Object.assign(mkLine(T('mkt.cheryShrMkt'), rows.map(r=>r.shrMkt), '#8A8F98' /*V309F 与图B 乘用车大盘灰一致*/, 'y1', [], 1), {datalabels:lineDL('#8A8F98', 'bottom')}),
-      Object.assign(mkLine(T('mkt.cheryShrSuv'), rows.map(r=>r.shrSuv), '#8B2635' /*V309F 酒红*/, 'y1', [5,4], 2), {datalabels:lineDL('#8B2635', 'top')})
+      {type:'bar', label:T('mkt.mxBarGrp'), data:barArr, yAxisID:'y2', order:3,
+       backgroundColor:MKR_COLORS.mktBar, borderWidth:0, barPercentage:.72, categoryPercentage:.86, borderRadius:2, __light:true, __above:true},
+      Object.assign(mkLine(T('mkt.cheryShrMkt'), rows.map(r=>r.shrMkt), '#0F6E66' /*V403 灰→品牌绿，与厂家卡图 A 一致*/, 'y', [], 1), {datalabels:lineDL('#0F6E66', 'bottom')}),
+      Object.assign(mkLine(T('mkt.cheryShrSuv'), rows.map(r=>r.shrSuv), MKR_COLORS.shrSuv /*V420 酒红→浅绿*/, 'y', [5,4], 2), {datalabels:lineDL(MKR_COLORS.shrSuvInk, 'top')})
     ]},
     options:{responsive:true, maintainAspectRatio:false,
       interaction:{mode:'index', intersect:false},
+      layout:{padding:{top:8, left:78, right:0}},   /*V419 左 78 = 展开表行名列宽*/
       plugins:{legend:{display:false}, /*V309E 图例移至图A标题行右侧*/
-        tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
-      scales:{x:{stacked:true, offset:true, ticks:{display:false}, grid:{display:false}, border:{display:false}}, y:{display:true, ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=44}}, /*V307E 隐藏左轴占位，与下面板绘图区对齐*/
-        y1:{position:'right', beginAtZero:false, min:_sLo, max:_sHi, afterFit:s=>{s.width=44}, /*V309G 纵轴自适应（原 grace:'12%'）V307E 右轴定宽，与下面板左轴等宽→两面板绘图区对齐*/
-            title:{display:false}, ticks:{display:false}, grid:{display:false}}} /*V307F 去刻度/标题/横网格线（定宽占位保留对齐）*/
-    }
+        tooltip:{callbacks:{label:c=>c.dataset.type==='bar'
+          ? c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')
+          : c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
+      scales:{
+        x:{offset:true, ticks:{autoSkip:false, font:{size:9}, color:themeInk()}, grid:{display:false}, border:{display:false}},
+        /*V419 去左右轴与横向网格线*/
+        y:{position:'left', min:_ax.min, max:_ax.max, afterBuildTicks:a=>{ a.ticks=_ax.ticks.map(v=>({value:v})); },
+           ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}},
+        y2:{position:'right', beginAtZero:true, max:band.m,
+           ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}}
+      }}
   });
+  /*V418 口径条 + 月度展开（绝对值 = 最新月；展开 = 窗口内每月大盘 / SUV 大盘）*/
+  var _scA=document.getElementById('mkt-chery-scA');
+  if(_scA) _scA.innerHTML = mxScopeHtml([
+    {lb:T('mkt.mxGrpTot'), v:LAST.grp}, {lb:T('mkt.cheryMkt'), v:LAST.mkt}, {lb:T('mkt.cherySuv'), v:LAST.suv}]);
+  var _xpA=document.getElementById('mkt-chery-xpA');
+  if(_xpA) _xpA.innerHTML = mxToggleHtml('mkt-chery-xpm')
+    + mxTableHtml('mkt-chery-xpm', labels, [[T('mkt.cheryMkt'), rows.map(r=>r.mkt)],
+                                            [T('mkt.cherySuv'), rows.map(r=>r.suv)]]);
   destroyChart('c-mkt-cheryA');
   charts['c-mkt-cheryA'] = new Chart(document.getElementById('c-mkt-cheryA'), {
     data:{labels:labels, datasets:[
@@ -12339,14 +12496,80 @@ function renderMktChery(anchorYm){
     ]},
     options:{responsive:true, maintainAspectRatio:false,
       interaction:{mode:'index', intersect:false},
-      plugins:{legend:{position:'bottom', labels:Object.assign({filter:item=>item.text!==T('mkt.cheryGrpTot')}, LEG)},
+      plugins:{legend:{display:false},   /*V411 图例移到标题行，省 31px 绘图区*/
         tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')}}},
       scales:{x:Object.assign({stacked:true}, AXL()),
         y:{stacked:true, position:'left', grace:'8%', afterFit:s=>{s.width=44}, /*V307E 左轴定宽*/ title:{display:false},
-           ticks:{display:false}, grid:{display:false}}, /*V307F 去刻度/标题/横网格线*/ y2:{position:'right', display:true, ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=44}}} /*V307E 隐藏右轴占位，与上面板 y1 对称*/
+           ticks:{display:false}, grid:{display:false}} /*V307F 去刻度/标题/横网格线；V411 去掉右轴占位*/}
     }
   });
-  // ---------- 图 B（小多倍；V307D 加入 Toyota / Honda 对照） ----------
+  // ---------- 图 B（V411 新增 / V418 改堆积柱）：集团新能源份额 ----------
+  const bevArr = rows.map(r=>r.bev||0), phevArr = rows.map(r=>r.phev||0), hevArr = rows.map(r=>r.hev||0), reevArr = rows.map(r=>r.reev||0);
+  const nevArr = rows.map((r,i)=>bevArr[i]+phevArr[i]+hevArr[i]+reevArr[i]);   /*V420 柱高含 REEV*/
+  const nevMax = Math.max.apply(null, nevArr.concat([1]));
+  const bB = mxNiceBand(nevMax);
+  const _nz = rows.flatMap(r=>[r.shrBev,r.shrNev]).filter(v=>v!=null&&isFinite(v));
+  const _nMax = _nz.length?Math.max.apply(null,_nz):1, _nMin = _nz.length?Math.min.apply(null,_nz):0;
+  const _nax = mxLineAxis(_nMin, _nMax, nevMax/bB.m, 0.16);
+  /*V419 逐点标值 + 逐点判上下（两条线分母不同会交叉；相等时 NEV 上 / BEV 下）*/
+  const dEvery = (own, color)=>({display:true, anchor:'end',
+      align:ctx=>{ const ch=ctx.chart, sc=ch.scales.y, v=ctx.dataset.data[ctx.dataIndex];
+        const up = own ? !!own[ctx.dataIndex] : true;
+        if(v==null||!isFinite(v)||!sc) return up?'top':'bottom';
+        const py=sc.getPixelForValue(v), H=12;
+        return up?(py-H<ch.chartArea.top?'bottom':'top'):(py+H>ch.chartArea.bottom?'top':'bottom'); },
+      clamp:true, clip:false, color:color, font:{size:8.5,weight:'bold'},
+      backgroundColor:'rgba(255,255,255,.78)', borderRadius:2, padding:1,
+      formatter:v=>(v==null||!isFinite(v))?null:v.toFixed(1)+'%'});
+  const _legNev = document.getElementById('mkt-chery-nevleg');
+  if(_legNev) _legNev.innerHTML = chLegHtml([[MKR_COLORS.bev,false,T('mkt.mkrBevShr')],[MKR_COLORS.nev,true,T('mkt.mkrNevShr')]])
+    + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bBev+'"></span>BEV</span>'
+    + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bPhev+'"></span>PHEV</span>'
+    + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bHev+'"></span>HEV</span>'+(nevHasReev()?'<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bReev+'"></span>REEV</span>':'');
+  const K_NB = rows.map(r=>r.shrNev), K_BB = rows.map(r=>r.shrBev);
+  const K_OWN_NEV = K_NB.map(function(v,i){ var o=K_BB[i]; return !(o!=null && v!=null && v<o); });
+  const K_OWN_BEV = K_BB.map(function(v,i){ var o=K_NB[i]; return (o!=null && v!=null && v>o); });
+  destroyChart('c-mkt-cheryNev');
+  charts['c-mkt-cheryNev'] = new Chart(document.getElementById('c-mkt-cheryNev'), {
+    plugins:[mxBarMid],
+    data:{labels:labels, datasets:[
+      {type:'bar', label:'BEV', data:bevArr, yAxisID:'y2', stack:'nv', order:3,
+       backgroundColor:MKR_COLORS.bBev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+      {type:'bar', label:'PHEV', data:phevArr, yAxisID:'y2', stack:'nv', order:3,
+       backgroundColor:MKR_COLORS.bPhev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+      {type:'bar', label:'HEV', data:hevArr, yAxisID:'y2', stack:'nv', order:3, __light:true,
+       backgroundColor:MKR_COLORS.bHev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+      {type:'bar', label:'REEV', data:reevArr, yAxisID:'y2', stack:'nv', order:3,
+       backgroundColor:MKR_COLORS.bReev, borderWidth:0, barPercentage:.74, categoryPercentage:.86, borderRadius:{topLeft:2,topRight:2}},
+      Object.assign(mkLine(T('mkt.mkrBevShr'), rows.map(r=>r.shrBev), MKR_COLORS.bev, 'y', [], 1), {pointRadius:2, datalabels:dEvery(K_OWN_BEV, MKR_COLORS.bev)}),
+      Object.assign(mkLine(T('mkt.mkrNevShr'), rows.map(r=>r.shrNev), MKR_COLORS.nev, 'y', [6,4], 2), {pointRadius:2, datalabels:dEvery(K_OWN_NEV, MKR_COLORS.nev)})
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+      layout:{padding:{top:8, left:78, right:0}},   /*V419 与图A/展开表同栅格*/
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:c=>c.dataset.type==='bar'
+          ? c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')
+          : c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
+      scales:{
+        x:{offset:true, grid:{display:false}, border:{display:false},
+           ticks:{autoSkip:false, font:{size:9}, color:themeInk()}},
+        /*V419 去左右轴与横向网格线*/
+        y:{position:'left', min:_nax.min, max:_nax.max, afterBuildTicks:a=>{ a.ticks=_nax.ticks.map(v=>({value:v})); },
+           ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}},
+        y2:{position:'right', beginAtZero:true, max:bB.m,
+           ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}}
+      }}
+  });
+  /*V418 口径条 + 月度展开（展开 = 全市场 BEV / NEV 月销，即两条线的分母）*/
+  var _scB=document.getElementById('mkt-chery-scB');
+  if(_scB) _scB.innerHTML = mxScopeHtml([
+    {lb:T('mkt.mxGrpNev'), v:LAST.nev, ex:'BEV '+fmt(LAST.bev)+' / PHEV '+fmt(LAST.phev)+' / HEV '+fmt(LAST.hev)+(LAST.reev>0?' / REEV '+fmt(LAST.reev):'')},
+    {lb:T('mkt.mxMktBev'), v:LAST.mBev}, {lb:T('mkt.mxMktNev'), v:LAST.mNev}], true);
+  var _xpB=document.getElementById('mkt-chery-xpB');
+  if(_xpB) _xpB.innerHTML = mxToggleHtml('mkt-chery-xpb')
+    + mxTableHtml('mkt-chery-xpb', labels, [[T('mkt.mxMktBev'), rows.map(r=>r.mBev)],
+                                            [T('mkt.mxMktNev'), rows.map(r=>r.mNev)]]);
+  // ---------- 图 D（小多倍；V307D 加入 Toyota / Honda 对照） ----------
   const CMP_LINES = [ /*V307E: 去掉乘用车大盘 / Toyota*/
     [T('mkt.cheryGrp'),   'grp',   CHERY_COLOR.grp,   []],
     [T('mkt.cherySuv'),   'suv',   CHERY_COLOR.suv,   [5,4]],
@@ -12446,7 +12669,11 @@ function renderMktChery(anchorYm){
       [T('mkt.cheryKLastYoy'), pv(LAST.grpYoY), cls(LAST.grpYoY), ''],
       [T('mkt.cheryKLastMom'), pv(LAST.grpMoM), cls(LAST.grpMoM), ''],
       [T('mkt.cheryKShrMkt'), LAST.shrMkt==null?'—':LAST.shrMkt.toFixed(1)+'%', '', ''],
-      [T('mkt.cheryKShrSuv'), LAST.shrSuv==null?'—':LAST.shrSuv.toFixed(1)+'%', '', '']
+      [T('mkt.cheryKShrSuv'), LAST.shrSuv==null?'—':LAST.shrSuv.toFixed(1)+'%', '', ''],
+      [T('mkt.cheryKShrBev'), LAST.shrBev==null?'—':LAST.shrBev.toFixed(1)+'%', '',
+        '<div class="ksub"><span class="sv">'+fmt(LAST.bev)+' / '+fmt(LAST.mBev)+'</span></div>'],
+      [T('mkt.cheryKShrNev'), LAST.shrNev==null?'—':LAST.shrNev.toFixed(1)+'%', '',
+        '<div class="ksub"><span class="sv">'+fmt(LAST.nev)+' / '+fmt(LAST.mNev)+'</span></div>']
     ];
     kEl.innerHTML = cells.map(c=>'<div class="ch-kpi'+(c[2]?(c[2]==='up'?' b-up':' b-dn'):'')+'"><div class="k">'+c[0]+'</div><div class="v'+(c[2]?' '+c[2]:'')+'">'+c[1]+'</div>'+(c[3]||'')+'</div>').join('');
   }
@@ -12463,10 +12690,389 @@ function renderMktChery(anchorYm){
 }
 
 
+/* ================= V396: 新能源市占率 · 跨品牌对比 =================
+   口径与单厂家卡完全一致：分子 = 该品牌窗口内 BEV / NEV，分母 = 全市场同月 BEV / NEV。
+   排名 = 窗口内 NEV 销量降序；「全部」上限 12 条，避免 40+ 条线不可读。*/
+const NEV_CMP_COLORS = ['#0F6E66','#1F5FA8','#8B2635','#B5651D','#5B5191','#2E7D6B','#8A6D3B','#4A7C9B','#9AA3AE','#B9BFC7','#7C838C','#A9A392'];
+let NEV_CMP_N = 8, NEV_CMP_ANCHOR = null;
+const NEV_CMP_BUB_ALIGN = ['right','bottom','left','top','left'];
+function renderMktNevCmp(anchorYm){
+  const host = document.getElementById('mkt-nev-cmp'); if(!host) return;
+  const yms = [...(allYms||[])].sort((a,b)=>a-b);
+  if(!yms.length){ host.style.display='none'; return; }
+  let end = anchorYm || NEV_CMP_ANCHOR || yms[yms.length-1];
+  let ei = yms.findIndex(y=>y>=end);
+  if(ei<0) ei = yms.length-1; else if(yms[ei]>end) ei = Math.max(0, ei-1);
+  const e = yms[ei];
+  NEV_CMP_ANCHOR = e;
+  let sy = Math.floor(e/100), sm = (e%100)-11;
+  while(sm<=0){ sm+=12; sy-=1; }
+  const st = sy*100+sm;
+  const axis = yms.filter(v=>v>=st && v<=e);
+  const lbl = axis.map(mkrLbl);
+  const sel = mslicerVals('mkt-maker');
+  const all = [...document.querySelectorAll('#mkt-maker input[type=checkbox]')].map(cb=>+cb.value);
+  /*V418 修复：勾选厂家后 Top5/8/10 失效 —— 原 pool 被收敛到勾选子集，
+    N 再大也只有子集那几个品牌，看上去「点了没反应」。
+    改为：Top N 恒按全市场窗口 NEV 排序；只有「全部」才跟随筛选（上限 12）。*/
+  const pool = all;
+  const selSet = (sel && sel.length) ? new Set(sel.map(v=>makerCanon(v))) : null;
+  mkrNewMaps();
+  const mB = axis.map(ym=>{ const o=MKT_NEW_CACHE.get(ym); return o?o.bev:0; });
+  const mN = axis.map(ym=>{ const o=MKT_NEW_CACHE.get(ym); return o?o.bev+o.phev+o.hev:0; });
+  const sum = a=>a.reduce((x,y)=>x+y,0);
+  const tB = sum(mB), tN = sum(mN);
+  const rows = [], seen = new Set();
+  pool.forEach(v=>{
+    const mi = makerCanon(v); if(seen.has(mi)) return; seen.add(mi);
+    const nm = DICT.maker[mi]; if(!nm) return;
+    const nv = MKR_NEW_CACHE.get(mi);
+    const sB = axis.map(ym=>nv?(nv.bev.get(ym)||0):0);
+    const sN = axis.map(ym=>nv?((nv.bev.get(ym)||0)+(nv.non.get(ym)||0)):0);
+    const wB = sum(sB), wN = sum(sN);
+    rows.push({mi:mi, nm:nm, vol:wN,
+      shrB:tB>0?wB/tB*100:0, shrN:tN>0?wN/tN*100:0,
+      serB:axis.map((_,i)=> mB[i]>0 ? sB[i]/mB[i]*100 : 0),
+      serN:axis.map((_,i)=> mN[i]>0 ? sN[i]/mN[i]*100 : 0)});
+  });
+  rows.sort((a,b)=>b.vol-a.vol);
+  const capN = NEV_CMP_N>0 ? NEV_CMP_N : 12;
+  const list = rows.filter(r=>r.vol>0 && (NEV_CMP_N>0 || !selSet || selSet.has(r.mi))).slice(0, capN);
+  const seg = [5,8,10,0].map(n=>'<button type="button" data-n="'+n+'"'+(n===NEV_CMP_N?' class="on"':'')+'>'
+    + (n ? T('mkt.nevCmpTop').replace('{n}',n) : T('mkt.nevCmpAll')) + '</button>').join('');
+  let h = '<h3>'+T('mkt.nevCmpT')+'<span class="sub">'+T('mkt.nevCmpS')+'</span></h3>'
+    + '<div class="nev-bar"><span class="nev-bar-lb">'+T('mkt.nevCmpScope')+'</span>'
+    + '<span class="nev-seg" id="mkt-nev-seg">'+seg+'</span>'
+    + '<span class="nev-bar-hint">'+T('mkt.nevCmpHint')+'</span></div>';
+  if(!list.length){
+    host.innerHTML = h + '<div class="ch-note" style="margin:0">'+T('mkt.nevCmpEmpty')+'</div>';
+    host.style.display=''; bindNevCmpSeg(host); return;
+  }
+  h += '<div class="ch-grid">'
+    + '<div><div class="ch-h4">'+T('mkt.nevCmpBev')+'</div><div class="nev-leg" id="mkt-nev-legB"></div>'
+    + '<div class="chart-box" style="height:212px"><canvas id="c-mkt-nevcmp-bev"></canvas></div></div>'
+    + '<div><div class="ch-h4">'+T('mkt.nevCmpNev')+'</div><div class="nev-leg" id="mkt-nev-legN"></div>'
+    + '<div class="chart-box" style="height:212px"><canvas id="c-mkt-nevcmp-nev"></canvas></div></div>'
+    + '</div>'
+    + '<div class="ch-h4" style="margin-top:14px">'+T('mkt.nevCmpBub')+'</div>'
+    + '<div class="chart-box" style="height:340px"><canvas id="c-mkt-nevcmp-bub"></canvas></div>'
+    + '<div class="ch-note">'+T('mkt.nevCmpN')+'</div>';
+  host.innerHTML = h;
+  host.style.display='';
+  /* 折线图例（品牌 + 末月值）*/
+  const lastIdx = lbl.length-1;
+  const legHtml = (id, serKey)=>{
+    const el = document.getElementById(id); if(!el) return;
+    el.innerHTML = list.map((r,i)=>'<span class="nev-leg-i"><span class="nev-leg-sw" style="border-top-color:'
+      + NEV_CMP_COLORS[i%12]+'"></span>'+r.nm+' <b style="color:'+NEV_CMP_COLORS[i%12]+'">'
+      + r[serKey][lastIdx].toFixed(1)+'%</b></span>').join('');
+  };
+  legHtml('mkt-nev-legB','serB'); legHtml('mkt-nev-legN','serN');
+  const lineCfg = (id, serKey)=>[id, serKey];
+  const mkMulti = (id, serKey)=>{
+    destroyChart(id);
+    charts[id] = new Chart(document.getElementById(id), {type:'line',
+      data:{labels:lbl, datasets:list.map((r,i)=>({label:r.nm, data:r[serKey],
+        borderColor:NEV_CMP_COLORS[i%12], backgroundColor:NEV_CMP_COLORS[i%12],
+        borderWidth:2, pointRadius:0, pointHoverRadius:3, tension:.3}))},
+      options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+        plugins:{legend:{display:false},
+          tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
+        scales:{x:{offset:true, ticks:{font:{size:9}, color:themeInk()}, grid:{display:false}, border:{display:false}},
+          y:{beginAtZero:true, grace:'12%', ticks:{font:{size:9}, color:themeInk(), callback:v=>v+'%'},
+             grid:{color:themeGrid()}, border:{display:false}}}}});
+  };
+  mkMulti('c-mkt-nevcmp-bev','serB');
+  mkMulti('c-mkt-nevcmp-nev','serN');
+  /* 气泡：x = BEV 份额、y = NEV 份额、r = 窗口 NEV 销量
+     V405：8 个气泡全部标「品牌 + 窗口 NEV 销量」；方向按 BEV 份额从左到右取模板，
+     再按绘图区边界兜底翻转（靠右的改左、靠顶的改下），左下密集簇靠上下交错错开 */
+  destroyChart('c-mkt-nevcmp-bub');
+  const rMax = Math.sqrt(Math.max.apply(null, list.map(r=>r.vol))) || 1;
+  const BUB_R = r=>6+10*Math.sqrt(r.vol)/rMax;      /* V408 半径再收一档，左下密集簇才放得下标签 */
+  /* V407 标签自绘：datalabels 的 align/offset 在 clamp 下像素不可控（V406 实测把 Proton 标签压进圆内），
+     改为 afterDatasetsDraw 手绘 —— 白底圆角标签 + 1px 引线回连气泡，
+     方向按「右→上→左→下」试位并登记已占矩形，左下密集簇（Toyota/Honda/Great Wall/Zeekr/iCAUR）自动错开 */
+  const BUB_LBL = {
+    id:'bubLbl',
+    afterDatasetsDraw(ch){
+      const ca=ch.chartArea; if(!ca) return;
+      const c=ch.ctx;
+      const F1='bold 9.5px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+      const F2='9px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+      const PADX=6, GAPX=4;
+      c.save();
+      const boxes=[];
+      ch.data.datasets.forEach((ds,di)=>{
+        const pt=ch.getDatasetMeta(di).data[0]; if(!pt) return;
+        const row=list[di]; if(!row) return;
+        const r=(ds.data[0]&&ds.data[0].r)||10, H=18;   /* 单行标签：品牌 + 销量 */
+        c.font=F1; const w1=c.measureText(row.nm).width;
+        c.font=F2; const w2=c.measureText(fmt(row.vol)).width;
+        const W=w1+GAPX+w2+PADX*2;
+        /* V409 候选位 = 4 方向 × 3 档距离；近位被占就往外挪，引线随之变长，保证互不遮挡 */
+        /* V410 边界钳制：靠左/靠边的点，标签框按「以点为中心」会越界 → 先把坐标压回绘图区，
+           否则 top/left 候选恒不 fits，只能退回 right 去压别人的标签 */
+        const cx = x=>Math.max(ca.left+1, Math.min(x, ca.right-1-W));
+        const cy = y=>Math.max(ca.top+1,  Math.min(y, ca.bottom-1-H));
+        const at=(d,g)=>({
+          right:  {x:pt.x+r+g,   y:cy(pt.y-H/2)},
+          left:   {x:pt.x-r-g-W, y:cy(pt.y-H/2)},
+          top:    {x:cx(pt.x-W/2), y:pt.y-r-g-H},
+          bottom: {x:cx(pt.x-W/2), y:pt.y+r+g}
+        })[d];
+        const fits=b=> b.x>=ca.left+1 && b.x+W<=ca.right-1 && b.y>=ca.top+1 && b.y+H<=ca.bottom-1;
+        const hit=(a,b)=> !(a.x+a.w<b.x || b.x+b.w<a.x || a.y+a.h<b.y || b.y+b.h<a.y);
+        let pick=null, bx=null;
+        for(const g of [8,26,46]){
+          for(const d of ['right','top','left','bottom']){
+            const b=at(d,g);
+            if(fits(b) && !boxes.some(o=>hit(o,{x:b.x,y:b.y,w:W,h:H}))){ pick=d; bx=b; break; }
+          }
+          if(bx) break;
+        }
+        if(!bx){                                        /* 全撞 → 取碰撞数最少者兜底 */
+          let best=1e9;
+          for(const g of [8,26,46]) for(const d of ['right','top','left','bottom']){
+            const b=at(d,g);
+            const sc=boxes.filter(o=>hit(o,{x:b.x,y:b.y,w:W,h:H})).length + (fits(b)?0:10);
+            if(sc<best){ best=sc; pick=d; bx=b; }
+          }
+        }
+        boxes.push({x:bx.x,y:bx.y,w:W,h:H});
+        const col=NEV_CMP_COLORS[di%12];
+        /* 引线：从圆周指向标签框内侧边 */
+        const ax = pick==='right'? bx.x : pick==='left'? bx.x+W : bx.x+W/2;
+        const ay = pick==='top'? bx.y+H : pick==='bottom'? bx.y : bx.y+H/2;
+        const dx=ax-pt.x, dy=ay-pt.y, L=Math.hypot(dx,dy)||1;
+        c.strokeStyle=col+'B0'; c.lineWidth=1;
+        c.beginPath(); c.moveTo(pt.x+dx/L*r, pt.y+dy/L*r); c.lineTo(ax,ay); c.stroke();
+        /* 标签底 */
+        c.fillStyle='rgba(255,255,255,.94)'; c.strokeStyle=col+'66'; c.lineWidth=1;
+        c.beginPath();
+        if(c.roundRect) c.roundRect(bx.x,bx.y,W,H,3); else c.rect(bx.x,bx.y,W,H);
+        c.fill(); c.stroke();
+        /* 单行：品牌名（品牌色粗体）+ 窗口 NEV 销量（灰） */
+        c.textAlign='left'; c.textBaseline='middle';
+        const ty=bx.y+H/2+0.5;
+        c.fillStyle=col; c.font=F1; c.fillText(row.nm, bx.x+PADX, ty);
+        c.fillStyle='#5B645F'; c.font=F2; c.fillText(fmt(row.vol), bx.x+PADX+w1+GAPX, ty);
+      });
+      c.restore();
+    }
+  };
+  charts['c-mkt-nevcmp-bub'] = new Chart(document.getElementById('c-mkt-nevcmp-bub'), {type:'bubble',
+    data:{datasets:list.map((r,i)=>({label:r.nm,
+      data:[{x:r.shrB, y:r.shrN, r:BUB_R(r)}],
+      backgroundColor:NEV_CMP_COLORS[i%12]+'40', borderColor:NEV_CMP_COLORS[i%12], borderWidth:1.5,
+      datalabels:{display:false}                 /* V407 标签改由 BUB_LBL 插件手绘 */}))},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:c=>{ const r=list[c.datasetIndex];
+          return r.nm+'：BEV '+r.shrB.toFixed(1)+'% / NEV '+r.shrN.toFixed(1)+'% / '+T('mkt.nevCmpNP').replace('{v}',fmt(r.vol)); }}}},
+      scales:{x:{beginAtZero:true, grace:'14%', title:{display:true, text:T('mkt.nevCmpBev'), font:{size:10}, color:themeInk()},
+               ticks:{font:{size:9}, color:themeInk(), callback:v=>v+'%'}, grid:{color:themeGrid()}},
+        y:{beginAtZero:true, grace:'14%', title:{display:true, text:T('mkt.nevCmpNev'), font:{size:10}, color:themeInk()},
+               ticks:{font:{size:9}, color:themeInk(), callback:v=>v+'%'}, grid:{color:themeGrid()}}}},
+    plugins:[BUB_LBL]});
+  bindNevCmpSeg(host);
+}
+function bindNevCmpSeg(host){
+  const seg = host.querySelector('#mkt-nev-seg'); if(!seg || seg.dataset.bound==='1') return;
+  seg.dataset.bound='1';
+  seg.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      NEV_CMP_N = +btn.dataset.n;
+      renderMktNevCmp(NEV_CMP_ANCHOR);
+    });
+  });
+}
+
 // ================= V309: 勾选厂家 × 大盘 动态模块（{MAKER} vs 大盘） =================
-const MKR_COLORS = {brand:'#8A8F98', brandGrn:'#036B66', shrSuv:'#8B2635', mkt:'#8A8F98', suv:'#8B2635'}; /*V309F 图A 线灰/酒红（与图B 大盘口径一致）、柱绿、图B 绿/灰/酒红*/
-function chLegHtml(items){ return items.map(function(it){ return '<span class="ch-leg-i"><span class="ch-leg-sw" style="border-top-style:'+(it[1]?'dashed':'solid')+';border-top-color:'+it[0]+'"></span>'+it[2]+'</span>'; }).join(''); } /*V309E 标题行 HTML 图例*/
-const MKR_MAX_CARDS = 8;
+/*V396 品牌线改绿（品牌语义色），并补新能源族色：BEV 深 / NEV 同族浅一档 + 虚线，表达包含关系*/
+const MKR_COLORS = {brand:'#0F6E66', brandGrn:'#0F6E66', shrSuv:'#6FBF9B', shrSuvInk:'#3B8A69', mkt:'#8A8F98', suv:'#8B2635', bev:'#1F5FA8', nev:'#4E7FAE', mBevBar:'#ECE9E0',
+  /*V420 图A SUV 份额线：酒红 → 浅绿虚线（shrSuvInk 只给数字标签，浅绿在白底上做 9px 文字对比不足）
+     图B 堆积柱：蓝阶整体下移成浅蓝族，BEV 段 = NEV 份额线同色 #4E7FAE；REEV 预留在最浅一档*/
+  mktBar:'#CFE0DC', bBev:'#4E7FAE', bPhev:'#7FA8CC', bHev:'#C0D4E7', bReev:'#9BBBD9'}; /*V309F 图A 线灰/酒红（与图B 大盘口径一致）、柱绿、图B 绿/灰/酒红*/
+function chLegHtml(items){ return items.map(function(it){
+  /*V420 SVG 描边画线：虚线用 stroke-dasharray，18px 上也一眼能分辨*/
+  return '<span class="ch-leg-i"><svg class="ch-leg-sv" viewBox="0 0 20 8" aria-hidden="true">'
+    + '<line x1="1" y1="4" x2="19" y2="4" stroke="'+it[0]+'" stroke-width="2" stroke-linecap="round"'
+    + (it[1] ? ' stroke-dasharray="5 3.2"' : '') + '/></svg>'+it[2]+'</span>';
+}).join(''); } /*V309E 标题行 HTML 图例*/
+const MKR_MAX_CARDS = 12;   /*V422 默认视图要装下 Chery 集团 3 品牌 + Top10 去重后的 11 档*/
+/*V422 市场综合分析·厂家卡的默认视图：Chery 集团全品牌 + 乘用车全量 Top10（按本年度累计，ORDER.makerTop）
+   两者取并集去重 —— Top10 里已有 O&J、CHERY，实际只额外补进 iCAUR，共 11 档。
+   ⛔ 只作用于厂家卡片，不改 mkt-maker 勾选：那个筛选器同时驱动 treemap/box/pareto 等十余张图。*/
+const MKR_GROUP_BRANDS = ['CHERY', 'O&J', 'iCAUR'];
+const MKR_DEFAULT_TOP = 10;
+function mkrDefaultSet(){
+  const byName = new Map();
+  DICT.maker.forEach(function(n, i){ if(!byName.has(n)) byName.set(n, i); });
+  const out = [];
+  (ORDER.makerTop || []).slice(0, MKR_DEFAULT_TOP).forEach(function(i){ if(out.indexOf(i) < 0) out.push(i); });
+  MKR_GROUP_BRANDS.forEach(function(n){
+    const i = byName.get(n);
+    if(i != null && out.indexOf(i) < 0) out.push(i);
+  });
+  return out;
+}
+/* ===== V418 图A/B 公共件：双轴带宽 / 口径条 / 月度展开 / 柱内量值 =====
+   图 A、图 B 统一为「柱 = 绝对量（右轴）+ 线 = 份额（左轴）」。两轴各自归一，
+   不做带宽约束时柱顶必与折线相交（V416 贴柱顶、V417 顶部数据行都是绕这个坑）。
+   这里反过来解：先定柱轴 max ≈ 2.15 × 柱峰（柱高约占绘图区 46%），
+   再把折线区间下界压到「柱顶之上 gap 比例」，于是最矮的折线点也在最高的柱顶上方。*/
+function mxNiceBand(barMax){
+  barMax = Math.max(1, barMax || 1);
+  const cands = [1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,100000];
+  let best = null;
+  for(const st of cands){
+    for(let n=2; n<=6; n++){
+      const m = st*n, r = m/barMax;
+      if(r < 1.95 || r > 2.55) continue;
+      const e = Math.abs(r - 2.15);
+      if(!best || e < best.e) best = {st:st, m:m, e:e};
+    }
+  }
+  if(!best){
+    let st = cands[cands.length-1];
+    for(const c of cands){ if(barMax*2.15/c >= 3){ st = c; break; } }
+    best = {st:st, m:Math.max(st*3, Math.ceil(barMax*2.15/st)*st), e:0};
+  }
+  return best;                       /* {st 右轴刻度步长, m 右轴上限} */
+}
+function mxLineAxis(lo, hi, capF, gap){
+  if(!isFinite(lo)) lo = 0;
+  if(!isFinite(hi) || hi <= lo) hi = lo + 1;
+  const t = Math.min(0.82, Math.max(0.10, capF + (gap == null ? 0.15 : gap)));
+  const span = (hi - lo) / Math.max(0.96 - t, 0.18);
+  let min = lo - t*span, max = min + span;   /* 允许为负：负值区只用来给柱让位，刻度不标负 */
+  const cands = [0.5,1,2,2.5,5,10,20,25,50,100];
+  let st = cands[cands.length-1];
+  for(const x of cands){ if(x >= max/4.2 - 1e-9){ st = x; break; } }
+  const ticks = [];
+  for(let v = Math.ceil(min/st)*st; v <= max + 1e-9; v += st){ if(v >= 0) ticks.push(Math.round(v*1000)/1000); }
+  return {min:min, max:max, st:st, ticks:ticks};
+}
+/* 柱内量值（自绘）：段高 < 13px 不画，浅色段用深字。方案来自 demo 的 barMid */
+/*V420 柱内数字配色：按柱色亮度取深/白字（浅蓝 PHEV/HEV、淡绿总量柱用深字，深蓝 BEV 段用白字）*/
+function mxBarInk(bg, force){
+  if(force) return '#25405C';
+  if(typeof bg === 'string' && bg.charAt(0) === '#' && (bg.length === 7 || bg.length === 4)){
+    const h = bg.length === 4 ? bg.charAt(1)+bg.charAt(1)+bg.charAt(2)+bg.charAt(2)+bg.charAt(3)+bg.charAt(3) : bg.slice(1);
+    const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+    if(isFinite(r) && isFinite(g) && isFinite(b)){
+      const l = (0.299*r + 0.587*g + 0.114*b) / 255;
+      return l > 0.62 ? '#25405C' : '#FFFFFF';
+    }
+  }
+  return '#FFFFFF';
+}
+const mxBarMid = {
+  id:'mxBarMid',
+  afterDatasetsDraw(ch){
+    const g = ch.ctx; g.save();
+    g.font = '700 8.5px ui-sans-serif,-apple-system,"PingFang SC",system-ui,sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    ch.data.datasets.forEach((ds,di)=>{
+      if(ds.type !== 'bar') return;
+      const meta = ch.getDatasetMeta(di); if(!meta || !meta.data || meta.hidden) return;
+      meta.data.forEach((el,i)=>{
+        const v = ds.data[i]; if(!(v > 0)) return;
+        const h = Math.abs(el.base - el.y);
+        if(h < 13){
+          /*V420 段高不足 13px 放不下数字：单段柱（图A 总量柱）改挂柱顶上方，堆积柱直接跳过*/
+          if(!ds.__above) return;
+          g.fillStyle = '#5F7A73';
+          g.fillText(fmt(v), el.x, el.y - 7);
+          return;
+        }
+        g.fillStyle = mxBarInk(ds.backgroundColor, ds.__light);
+        g.fillText(fmt(v), el.x, (el.y + el.base)/2);
+      });
+    });
+    g.restore();
+  }
+};
+/* 口径条：标签 + 最新月绝对值 + 微条（长度按同组最大值归一，量级差一眼可见） */
+function mxScopeHtml(items, blue){
+  const mx = Math.max.apply(null, items.map(x=>x.v||0)) || 1;
+  return items.map(x=>{
+    const w = Math.max(3, Math.round((x.v||0)/mx*30));
+    return '<span class="sci"><span class="lb">'+x.lb+'</span>'
+      + '<span class="vl">'+fmt(x.v)+(x.suf||'')+'</span>'
+      + (x.ex ? '<span class="ex">'+x.ex+'</span>' : '')
+      + '<span class="mb"><i style="width:'+w+'px"></i></span></span>';
+  }).join('');
+}
+/* 月度展开面板：13 个月 × N 行，纯 HTML（页面已有 59 图，不再加 canvas） */
+function mxTableHtml(id, months, series){
+  let h = '<div class="mxp" id="'+id+'" style="--n:'+months.length+'">'
+    + '<div class="mxp-h"><span></span>'+months.map(m=>'<span>'+m+'</span>').join('')+'</div>';
+  for(const it of series){
+    h += '<div class="mxp-r"><span class="lb">'+it[0]+'</span>'
+      + it[1].map(v=>'<span class="cell">'+(v==null||v===''?'—':fmt(v))+'</span>').join('')+'</div>';
+  }
+  return h + '</div>';
+}
+/*V419 表格列宽对齐：13→N 列必须等于 chartArea 的 N 等分，否则月份会整体漂移。
+   纯 CSS 做不到（canvas 与 .mxp 的可用宽度差 6px），改为展开/缩放时实测写 px。*/
+function mxFitTable(tb){
+  if(!tb || !tb.closest) return;
+  const fig = tb.closest('.ch-fig'); if(!fig) return;
+  const cv = fig.querySelector('canvas'); if(!cv) return;
+  const ch = (typeof Chart !== 'undefined') ? Chart.getChart(cv) : null;
+  if(!ch || !ch.chartArea) return;
+  const n = (ch.data.labels || []).length; if(!n) return;
+  const w = ch.chartArea.width / n;
+  tb.style.setProperty('--mxcols', '78px repeat(' + n + ',' + w.toFixed(3) + 'px)');
+}
+window.addEventListener('resize', function(){
+  if(mxFitTable._t) clearTimeout(mxFitTable._t);
+  mxFitTable._t = setTimeout(function(){
+    document.querySelectorAll('.mxp.on').forEach(function(tb){ mxFitTable(tb); });
+  }, 260);
+});
+function mxToggleHtml(id){
+  return '<button type="button" class="mxtg" data-mxp="'+id+'">'
+    + '<span data-i18n="mkt.mxExpand">'+T('mkt.mxExpand')+'</span>'
+    + '<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.6L5 6.6L8 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    + '</button>';
+}
+/* 展开/收起：事件委托一次，卡片重绘后依然有效 */
+document.addEventListener('click', function(ev){
+  const t = ev.target;
+  const b = (t && t.closest) ? t.closest('.mxtg') : null; if(!b) return;
+  const p = document.getElementById(b.getAttribute('data-mxp')); if(!p) return;
+  const on = p.classList.toggle('on');
+  if(on) mxFitTable(p);   /*V419 展开瞬间按绘图区实测宽度重排列宽*/
+  b.classList.toggle('on', on);
+  const sp = b.querySelector('span[data-i18n]');
+  if(sp){
+    sp.setAttribute('data-i18n', on ? 'mkt.mxCollapse' : 'mkt.mxExpand');
+    sp.textContent = T(on ? 'mkt.mxCollapse' : 'mkt.mxExpand');
+  }
+});
+/*V417 图B 柱量值行：柱顶会撞两条折线（柱高 4k~8.6k 恰好落在折线 8%~14% 的高度带），
+   x 轴第二行又埋在月标签底下。改为把 13 个月的量值统一画在绘图区顶部、按月份列居中 ——
+   「靠顶部对齐」，与折线、月标签都不在同一高度带，构造上不可能重叠。
+   用法：options.plugins.bevVolRow={arr:[...]}，并在 config 顶层 plugins:[bevVolRowPlugin] */
+const bevVolRowPlugin = {
+  id:'bevVolRow',
+  afterDatasetsDraw(chart){
+    const o = (chart.options.plugins||{}).bevVolRow; if(!o || !o.arr) return;
+    const xa = chart.scales.x, ca = chart.chartArea, ctx = chart.ctx; if(!xa || !ca) return;
+    ctx.save();
+    ctx.font = '700 9px ui-sans-serif,-apple-system,"PingFang SC",system-ui,sans-serif';
+    ctx.fillStyle = '#8C8474'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    for(let i=0; i<o.arr.length; i++){
+      const v = o.arr[i]; if(!(v>0)) continue;
+      const x = xa.getPixelForValue(i);
+      if(!isFinite(x) || x < ca.left+10 || x > ca.right-10) continue;
+      ctx.fillText(fmt(v), x, ca.top-4);   /*顶部留 13px padding，写在线之上*/
+    }
+    ctx.restore();
+  }
+};
 /*V312 品牌归一后可能存在「两个索引同名」（如 13/18 都叫 BMW）。把非首次出现的索引
    重定向到首次出现的索引，否则该幽灵索引会「按名字借到销量、按索引拿不到 SUV」，
    产生自相矛盾的行。所有按索引取品牌数据的地方都应先过一道 makerCanon。*/
@@ -12507,7 +13113,8 @@ function mkrModelMap(mi){
   MKR_MDL_CACHE.set(mi,byModel); return byModel;
 }
 /* 堆叠配色：首位沿用品牌墨绿（视觉延续），其后依次橙 / 青 / 紫，末位灰=其他 */
-const MKR_STACK_COLORS = ['#036B66','#e07b39','#4aa3b8','#7e57c2','#9AA3AE'];
+/*V396 车型堆叠由橙/青/紫多色相改为单色阶墨绿：堆叠是「构成」不是「对比」，不与折线语义色争抢*/
+const MKR_STACK_COLORS = ['#0B3F3B','#14635D','#248A80','#55AEA5','#B7B2A6'];
 /* 按窗口累计取前 4 车型，其余合并为「其他」；返回 [{name, data, color}] */
 function mkrTopModels(mi, yms, otherLbl){
   const byModel = mkrModelMap(mi);
@@ -12526,6 +13133,58 @@ function mkrTopModels(mi, yms, otherLbl){
   return out;
 }
 function mkrLbl(ym){ return (ym%100)+"'"+(Math.floor(ym/100)+'').slice(2); }
+/*V396 新能源份额数据：品牌×月（BEV / PHEV+HEV）与 市场×月（BEV/PHEV/HEV）。
+   只遍历一次 CUBE（44k 行）并缓存；分母恒为全市场，不受上方厂家/燃料/车型筛选影响。*/
+let MKR_NEW_CACHE = null, MKT_NEW_CACHE = null;
+/*V420 新能源口径唯一判定入口：BEV / PHEV / HEV / REEV 都算 NEV。
+   先判 REEV / PHEV 再判 HEV —— 'PHEV Plug-in' 里含 'HEV'，顺序反了就串档。
+   未来 JPJ 再冒出 'REEV Range Extender' 之类写法，只要词根在，前端自动纳入，无需改数据层。*/
+function nevKind(f){
+  if(!f) return '';
+  if(/REEV/i.test(f)) return 'reev';
+  if(/PHEV/i.test(f)) return 'phev';
+  if(/HEV/i.test(f))  return 'hev';
+  if(/BEV/i.test(f))  return 'bev';
+  return '';
+}
+function mkrNewMaps(){
+  if(MKR_NEW_CACHE) return MKR_NEW_CACHE;
+  const F = DICT.fuel;
+  const byMaker = new Map(), byYm = new Map();
+  for(const [ym,mi,ti,fi,ci,n] of CUBE){
+    let o = byYm.get(ym);
+    if(!o){ o = {bev:0, phev:0, hev:0, reev:0, nev:0}; byYm.set(ym,o); }
+    const k = nevKind(F[fi]);
+    if(!k) continue;
+    o[k] += n; o.nev += n;
+    let m = byMaker.get(mi);
+    if(!m){ m = {bev:new Map(), non:new Map(), phev:new Map(), hev:new Map(), reev:new Map(), nev:new Map()}; byMaker.set(mi,m); }   /* non = 非 BEV 的新能源合计（PHEV+HEV+REEV） */
+    m[k].set(ym,(m[k].get(ym)||0)+n);
+    m.nev.set(ym,(m.nev.get(ym)||0)+n);
+    if(k!=='bev') m.non.set(ym,(m.non.get(ym)||0)+n);
+  }
+  MKR_NEW_CACHE = byMaker; MKT_NEW_CACHE = byYm; return byMaker;
+}
+function mkrNewOf(mi, ym){
+  mkrNewMaps();
+  const m = MKR_NEW_CACHE.get(mi);
+  const bev = m ? (m.bev.get(ym)||0) : 0;
+  const non = m ? (m.non.get(ym)||0) : 0;
+  const phev = m ? (m.phev.get(ym)||0) : 0;
+  const hev  = m ? (m.hev.get(ym)||0) : 0;   /*V418 分列，供图B 堆积柱 */
+  const reev = m ? (m.reev.get(ym)||0) : 0;  /*V420 REEV 单列（未上市国家恒为 0）*/
+  const nev  = m ? (m.nev.get(ym)||0) : 0;
+  const mk = MKT_NEW_CACHE.get(ym) || {bev:0, phev:0, hev:0, reev:0, nev:0};
+  return {bev:bev, phev:phev, hev:hev, reev:reev, nev:nev || (bev+non),
+          mBev:mk.bev, mNev:mk.nev || (mk.bev+mk.phev+mk.hev+(mk.reev||0))};
+}
+/*V420 只有当市场里真的出现 REEV 时才显示对应图例块 / 口径字段，避免常驻空占位*/
+function nevHasReev(){
+  if(!MKT_NEW_CACHE){ try{ mkrNewMaps(); }catch(e){ return false; } }   /*V421 图例先于图表渲染，缓存要按需建*/
+  if(!MKT_NEW_CACHE) return false;
+  for(const o of MKT_NEW_CACHE.values()){ if((o.reev||0) > 0) return true; }
+  return false;
+}
 /*V329 窗口与 CHERY GROUP 模块一致：截至 anchorYm 的近 12 个自然月；固定口径，不受 tab 上方筛选影响 */
 function mkrWindow(anchorYm, mi){
   mi = makerCanon(mi);   /*V312 重名索引重定向到规范索引，避免幽灵数据*/
@@ -12544,7 +13203,9 @@ function mkrWindow(anchorYm, mi){
   const pick = (ym)=>{
     const mk = byCat.maker.get(ym) || new Map();
     const ty = byCat.type.get(ym) || new Map();
-    return {sales:mk.get(name)||0, mkt:ymTotals.get(ym)||0, suv:ty.get('SUV')||0, suvB:suvMap.get(ym)||0};
+    const nw = mkrNewOf(mi, ym);   /*V396 新能源分子/分母*/
+    return {sales:mk.get(name)||0, mkt:ymTotals.get(ym)||0, suv:ty.get('SUV')||0, suvB:suvMap.get(ym)||0,
+            bev:nw.bev, phev:nw.phev, hev:nw.hev, reev:nw.reev, nev:nw.nev, mBev:nw.mBev, mNev:nw.mNev};
   };
   const prevYm = ym => (ym%100)>1 ? ym-1 : (Math.floor(ym/100)-1)*100+12;
   const pct = (a,b)=> b>0 ? (a/b-1)*100 : null;
@@ -12554,7 +13215,10 @@ function mkrWindow(anchorYm, mi){
       salesMoM:pct(cur.sales,p.sales), mktMoM:pct(cur.mkt,p.mkt), suvMoM:pct(cur.suv,p.suv),
       salesYoY:pct(cur.sales,l.sales), mktYoY:pct(cur.mkt,l.mkt), suvYoY:pct(cur.suv,l.suv),
       shrMkt: cur.mkt>0 ? cur.sales/cur.mkt*100 : null,
-      shrSuv: cur.suv>0 ? cur.suvB/cur.suv*100 : null /*V309G 修复：分子=品牌 SUV 销量 suvB（原误用品牌总销量）*/
+      shrSuv: cur.suv>0 ? cur.suvB/cur.suv*100 : null, /*V309G 修复：分子=品牌 SUV 销量 suvB（原误用品牌总销量）*/
+      /*V396 新能源份额：分母为全市场同燃料合计（HEV+BEV+PHEV）*/
+      shrBev: cur.mBev>0 ? cur.bev/cur.mBev*100 : null,
+      shrNev: cur.mNev>0 ? cur.nev/cur.mNev*100 : null
     });
   });
   /*V329 YTD：最新月所属自然年 1 月至最新月的累计销量（与市场 tab 的 YTD 口径一致）*/
@@ -12592,11 +13256,13 @@ function renderMktMakerCards(anchorYm){
   const wrap = document.getElementById('mkt-maker-cards'); if(!wrap) return;
   const sel = mslicerVals('mkt-maker');
   const total = document.querySelectorAll('#mkt-maker input[type=checkbox]').length;
+  /*V422 无勾选 = 默认视图（Chery 集团 + Top10）；一旦勾选就完全按勾选渲染*/
+  const pick = sel.length ? sel : mkrDefaultSet();
   /* 全量重建前先销毁全部动态图表实例，避免泄漏 */
   Object.keys(charts).forEach(id=>{ if(id.indexOf('c-mkmkr-')===0) destroyChart(id); });
-  if(!total || !sel.length || sel.length>=total){ wrap.innerHTML=''; return; }
-  /* 按窗口累计销量取前 8 */
-  const scored = sel.map(mi=>{
+  if(!total || !pick.length || pick.length>=total){ wrap.innerHTML=''; return; }
+  /* 按窗口累计销量降序（默认视图 11 档，刚好不触发上限截断） */
+  const scored = pick.map(mi=>{
     const w = mkrWindow(anchorYm, mi);
     return {mi:mi, tot: w ? w.rows.reduce((a,r)=>a+r.sales,0) : 0, win:w};
   }).sort((a,b)=>b.tot-a.tot);
@@ -12633,25 +13299,38 @@ function renderMktMakerCards(anchorYm){
     html += '<div class="card" data-mkmkr="'+mi+'">'
       + '<h3><span class="mkr-tt">'+nm+' '+T('mkt.mkrT')+'</span><span class="sub">'+T('mkt.mkrS')+'</span></h3>'
       + '<div class="ch-kpis" id="'+pid+'-kpis"></div>'
-      + '<div class="ch-block"><div class="ch-h4 ch-h4row"><span>'+T('mkt.mkrA')+(hasSuv?'':' — '+T('mkt.mkrNoSuv'))+'</span>'
-      + '<span style="display:inline-flex;align-items:baseline;gap:14px;flex-wrap:wrap">'
-      + '<span class="ch-leg">'+chLegHtml(hasSuv?[[MKR_COLORS.brand,false,T('mkt.mkrShrMkt')],[MKR_COLORS.shrSuv,true,T('mkt.mkrShrSuv')]]:[[MKR_COLORS.brand,false,T('mkt.mkrShrMkt')]])+'</span>'
-      + '<span class="ch-leg ch-leg-sep" id="'+pid+'-legB"></span>'
-      + '</span></div>'
-      + '<div style="display:flex;flex-direction:column">'
-      + '<div class="chart-box" style="height:172px"><canvas id="'+pid+'-ashr"></canvas></div>'
-      + '<div class="chart-box" style="height:176px;margin-top:6px"><canvas id="'+pid+'-A"></canvas></div>'
-      + '</div></div>'
-      + '<div class="ch-block"><div class="ch-h4 ch-h4row"><span>'+T('mkt.mkrB')+'</span><span class="ch-leg">'+chLegHtml([[MKR_COLORS.brandGrn,false,nm],[MKR_COLORS.mkt,false,T('mkt.cheryMkt')],[MKR_COLORS.suv,true,T('mkt.cherySuv')]])+'</span></div><div class="ch-grid">'
+      /*V396 四图各自线框（A/B/C/D），标题行前置字母徽章；图 B 为新增模块，浅蓝底 + 新增标签 */
+      + '<div class="ch-fig"><div class="ch-h4 ch-h4row"><span><span class="fig-lt">A</span>'+T('mkt.mkrA')+(hasSuv?'':' · '+T('mkt.mkrNoSuv'))+'</span>'
+      + '<span class="ch-leg">'+chLegHtml(hasSuv?[[MKR_COLORS.brand,false,T('mkt.mkrShrMkt')],[MKR_COLORS.shrSuv,true,T('mkt.mkrShrSuv')]]:[[MKR_COLORS.brand,false,T('mkt.mkrShrMkt')]])
+      + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.mktBar+';box-shadow:inset 0 0 0 1px #D5CFBE"></span>'+T('mkt.mxBarTot')+'</span></span></div>'
+      + '<div class="mxsc" id="'+pid+'-scA"></div>'
+      + '<div class="chart-box" style="height:196px"><canvas id="'+pid+'-ashr"></canvas></div>'
+      + '<div id="'+pid+'-xpA"></div></div>'
+      + '<div class="ch-fig fig-new"><div class="ch-h4 ch-h4row"><span><span class="fig-lt">B</span>'+T('mkt.mkrNev')+'<span class="ch-badge">'+T('mkt.mkrNew')+'</span></span>'
+      + '<span class="ch-leg">'+chLegHtml([[MKR_COLORS.bev,false,T('mkt.mkrBevShr')],[MKR_COLORS.nev,true,T('mkt.mkrNevShr')]])
+      + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bBev+'"></span>BEV</span>'
+      + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bPhev+'"></span>PHEV</span>'
+      + '<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bHev+'"></span>HEV</span>'+(nevHasReev()?'<span class="ch-leg-i"><span class="ch-leg-sq" style="background:'+MKR_COLORS.bReev+'"></span>REEV</span>':'')+'</span></div>'
+      + '<div class="mxsc bl" id="'+pid+'-scB"></div>'
+      + '<div class="chart-box" style="height:186px"><canvas id="'+pid+'-nev"></canvas></div>'
+      + '<div id="'+pid+'-xpB"></div></div>'
+      + '<div class="ch-fig"><div class="ch-h4 ch-h4row"><span><span class="fig-lt">C</span>'+T('mkt.mkrStk')+'</span>'
+      + '<span class="ch-leg" id="'+pid+'-legB"></span></div>'
+      + '<div class="chart-box" style="height:176px"><canvas id="'+pid+'-A"></canvas></div></div>'
+      + '<div class="ch-fig"><div class="ch-h4 ch-h4row"><span><span class="fig-lt">D</span>'+T('mkt.mkrB')+'</span>'
+      + '<span class="ch-leg">'+chLegHtml([[MKR_COLORS.brandGrn,false,nm],[MKR_COLORS.mkt,false,T('mkt.cheryMkt')],[MKR_COLORS.suv,true,T('mkt.cherySuv')]])+'</span></div>'
+      + '<div class="ch-grid">'
       + '<div><div class="ch-h4 ch-h4row"><span>'+T('mkt.cheryByoy')+'</span>'+yoyStat+'</div><div class="chart-box" style="height:220px"><canvas id="'+pid+'-B1"></canvas></div></div>'
-      + '<div><div class="ch-h4">'+T('mkt.cheryBmom')+'</div><div class="chart-box" style="height:220px"><canvas id="'+pid+'-B2"></canvas></div></div>'
+      + '<div><div class="ch-h4 ch-h4row"><span>'+T('mkt.cheryBmom')+'</span></div><div class="chart-box" style="height:220px"><canvas id="'+pid+'-B2"></canvas></div></div>'
       + '</div></div>'
       + '<div class="ch-more">'   /*V321 去折叠、去标题：洞察与口径说明常显*/
       + '<div class="ch-insight" id="'+pid+'-ins"></div>'
       + '<div class="ch-note">'+T('mkt.mkrN')+'</div></div>'
       + '</div>';
   }
-  wrap.innerHTML = (trunc ? '<div class="mkmkr-trunc">'+T('mkt.mkrTrunc').replace('{n}',MKR_MAX_CARDS).replace('{t}',String(scored.length))+'</div>' : '') + html;
+  /*V422 默认视图加一行说明：按钮写着「全部」却只有 11 张卡，不解释会让人以为是 bug*/
+  const defHint = sel.length ? '' : '<div class="mkmkr-trunc">'+T('mkt.mkrDefView').replace('{n}', String(scored.length))+'</div>';
+  wrap.innerHTML = (trunc ? '<div class="mkmkr-trunc">'+T('mkt.mkrTrunc').replace('{n}',MKR_MAX_CARDS).replace('{t}',String(scored.length))+'</div>' : '') + defHint + html;
   for(const it of built){
     const w = it.win;
     const rows = w.rows, labels = rows.map(r=>mkrLbl(r.ym));
@@ -12661,46 +13340,26 @@ function renderMktMakerCards(anchorYm){
     const mi = it.mi, nm = DICT.maker[mi], pid = 'c-mkmkr-'+mi;
     const barEl = document.getElementById(pid+'-A'); if(!barEl) continue;
     /* 图A 上面板：市占率线（SUV 判定 = 窗口内该品牌 SUV 注册量>0） */
-    /* V318 纵轴先算：选择性标注要用它的跨度把「两条线的间距」换算成像素 */
-    const _sv=rows.flatMap(r=>[r.shrMkt,r.shrSuv]).filter(v=>v!=null&&isFinite(v)); /*V309G 纵轴自适应*/
-    const _sMax=_sv.length?Math.max(..._sv):100, _sMin=_sv.length?Math.min(..._sv):0;
-    const _sPad=Math.max((_sMax-_sMin)*0.25,_sMax*0.18,2);
-    const _sLo=Math.max(0,_sMin-_sPad), _sHi=_sMax+_sPad;
-    const _sSpan=Math.max(_sHi-_sLo,1e-6);
+    /* V418 图A：柱 = 品牌月度总销量（右轴）+ 折线 = 市占率（左轴，浮在柱顶之上）
+       带宽反解：柱轴 max ≈ 2.15×柱峰 → 柱顶约占绘图区 46%，折线区间下界再压到柱顶上方 15% */
+    const barArr = rows.map(r=>r.sales);
+    const barMax = Math.max.apply(null, barArr.concat([1]));
+    const band = mxNiceBand(barMax);
     const mktArr=rows.map(r=>r.shrMkt), suvArr=rows.map(r=>r.shrSuv);
-    /* V318 选择性标注：13 个月 × 2 条线 = 26 个标签塞进一张矮面板必然互叠
-       （probe_mkt_space.js 实测 5 对重叠、最大 oy=13px，而标签本身才 11px 高）。
-       每条线只标「末月 / 首月 / 该线最大值 / 该线最小值 / 最大环比拐点」≤5 个 x 位置；
-       同一 x 上两条线的像素间距 < 14px（≈一个标签高）时，SUV 线让位，只留主线标签。*/
-    const labelIdx=(arr,cap)=>{
-      const n=arr.length; if(!n) return new Set();
-      let iMax=-1,vMax=-Infinity,iMin=-1,vMin=Infinity,iJump=-1,vJump=-1,pv=null;
-      arr.forEach((v,i)=>{
-        if(v==null||!isFinite(v)){ pv=null; return; }
-        if(v>vMax){vMax=v;iMax=i;} if(v<vMin){vMin=v;iMin=i;}
-        if(pv!=null){ const d=Math.abs(v-pv); if(d>vJump){vJump=d;iJump=i;} }
-        pv=v;
-      });
-      const set=new Set();
-      [n-1,0,iMax,iMin,iJump].forEach(i=>{ if(i>=0 && set.size<cap) set.add(i); });
-      return set;
-    };
-    /* V319 名额 5→3：V318 实测每条线 5 个名额时实际落 9 个标签（需求要 4~5 个）。
-       优先级 = 末月 → 首月 → 该线最大值 → 该线最小值 → 最大环比拐点，取前 3；9→~5 个。*/
-    /* V321 全量标注 + 上下分侧（用户 09-16：13 个月默认全标；上方的折线标签在折线上方、
-       下方的折线标签在折线下方）。规则 = 同一 x 上「值大的那条线」标签朝上、「值小的」朝下，
-       于是两个标签永远分居两条线的**外侧** —— 即便两线贴合到 1px 也不会互叠，
-       比 V318/V319 的「筛 x 位置 + 让位」信息更全且不丢点。*/
+    const _sv=rows.flatMap(r=>[r.shrMkt,r.shrSuv]).filter(v=>v!=null&&isFinite(v)); /*V309G 纵轴自适应*/
+    const _sMax=_sv.length?Math.max.apply(null,_sv):1, _sMin=_sv.length?Math.min.apply(null,_sv):0;
+    const _ax = mxLineAxis(_sMin, _sMax, barMax/band.m, 0.15);
+    /* V321 全量标注 + 上下分侧：同一 x 上「值大的那条线」标签朝上、「值小的」朝下，
+       两个标签永远分居两条线外侧，即便两线贴合到 1px 也不互叠 */
     const _mkOwn=(arr,other)=>arr.map((v,i)=>{
       const o=other?other[i]:null;
       return !(o!=null&&isFinite(o)&&isFinite(v)&&v<o);   /*true = 本线在该 x 更高 → 标签朝上*/
     });
     const OWN_MKT=_mkOwn(mktArr, hasSuv?suvArr:null);
     const OWN_SUV=_mkOwn(suvArr, mktArr);
-    /* align 在 datalabels 2.2.0 里是可脚本化选项 → 可以逐点决定朝上/朝下 */
     const dlSide=(own,color,yid)=>Object.assign(lineDL(color,'top'),{
       align:(ctx)=>{
-        const ch=ctx.chart, ca=ch.chartArea, sc=ch.scales[yid||'y1'], v=ctx.dataset.data[ctx.dataIndex];
+        const ch=ctx.chart, ca=ch.chartArea, sc=ch.scales[yid||'y'], v=ctx.dataset.data[ctx.dataIndex];
         const up=own[ctx.dataIndex];
         if(!sc||v==null||!isFinite(v)) return up?'top':'bottom';
         const py=sc.getPixelForValue(v), H=13;   /* 标签盒高 13px */
@@ -12708,22 +13367,105 @@ function renderMktMakerCards(anchorYm){
       },
       formatter:(v)=>(v==null||!isFinite(v))?null:v.toFixed(1)+'%'
     });
-    /* labelIdx / dlSel（V318/V319 选择性标注）暂留不再引用，便于回退。*/
-    const shrDS = [Object.assign(mkLine(T('mkt.mkrShrMkt'), mktArr, MKR_COLORS.brand, [], 1, 'y1'), {datalabels:dlSide(OWN_MKT, MKR_COLORS.brand, 'y1')})];
-    if(hasSuv) shrDS.push(Object.assign(mkLine(T('mkt.mkrShrSuv'), suvArr, MKR_COLORS.shrSuv, [5,4], 2, 'y1'), {datalabels:dlSide(OWN_SUV, MKR_COLORS.shrSuv, 'y1')}));
+    const shrDS = [
+      {type:'bar', label:T('mkt.mxBarTot'), data:barArr, yAxisID:'y2', order:3,
+       backgroundColor:MKR_COLORS.mktBar, borderWidth:0, barPercentage:.72, categoryPercentage:.86, borderRadius:2, __light:true, __above:true},
+      Object.assign(mkLine(T('mkt.mkrShrMkt'), mktArr, MKR_COLORS.brand, [], 1, 'y'), {datalabels:dlSide(OWN_MKT, MKR_COLORS.brand, 'y')})
+    ];
+    /*V420 SUV 份额线改浅绿虚线；数字标签用同族深一档的 shrSuvInk 保证可读*/
+    if(hasSuv) shrDS.push(Object.assign(mkLine(T('mkt.mkrShrSuv'), suvArr, MKR_COLORS.shrSuv, [5,4], 2, 'y'), {datalabels:dlSide(OWN_SUV, MKR_COLORS.shrSuvInk, 'y')}));
     destroyChart(pid+'-ashr');
     charts[pid+'-ashr'] = new Chart(document.getElementById(pid+'-ashr'), {
-      type:'line',
+      plugins:[mxBarMid],   /*V420 柱内居中量值（与图B 同一套插件）*/
       data:{labels:labels, datasets:shrDS},
       options:{responsive:true, maintainAspectRatio:false,
         interaction:{mode:'index', intersect:false},
+        layout:{padding:{top:8, left:78, right:0}},   /*V419 左 78 = 展开表行名列宽*/
         plugins:{legend:{display:false},
-          tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
-        scales:{x:{stacked:true, offset:true, ticks:{display:false}, grid:{display:false}, border:{display:false}},
-          y:{display:true, ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=44}},
-          y1:{position:'right', beginAtZero:false, min:_sLo, max:_sHi, afterFit:s=>{s.width=44}, /*V309G 纵轴自适应*/
-              title:{display:false}, ticks:{display:false}, grid:{display:false}}}}
+          tooltip:{callbacks:{label:c=>c.dataset.type==='bar'
+            ? c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')
+            : c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
+        scales:{
+          x:{offset:true, grid:{display:false}, border:{display:false},
+             ticks:{autoSkip:false, font:{size:9}, color:themeInk()}},
+          /*V419 左右轴全部归零宽：不画刻度/网格/轴线，量值只由柱顶与柱内数字承担*/
+          y:{position:'left', min:_ax.min, max:_ax.max, afterBuildTicks:a=>{ a.ticks=_ax.ticks.map(v=>({value:v})); },
+             ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}},
+          y2:{position:'right', beginAtZero:true, max:band.m,
+             ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}}
+        }}
     });
+    /*V418 口径条 + 月度展开（展开 = 窗口内每月乘用车大盘 / SUV 大盘销量）*/
+    const scA = document.getElementById(pid+'-scA');
+    if(scA) scA.innerHTML = mxScopeHtml([
+      {lb:T('mkt.mxBrandTot'), v:LAST.sales}, {lb:T('mkt.cheryMkt'), v:LAST.mkt}, {lb:T('mkt.cherySuv'), v:LAST.suv}]);
+    const xpA = document.getElementById(pid+'-xpA');
+    if(xpA) xpA.innerHTML = mxToggleHtml(pid+'-xpm')
+      + mxTableHtml(pid+'-xpm', labels, [[T('mkt.cheryMkt'), rows.map(r=>r.mkt)],
+                                         [T('mkt.cherySuv'), rows.map(r=>r.suv)]]);
+    /* V418 图B：柱 = 品牌新能源月度结构（BEV/PHEV/HEV 堆积，右轴，柱内标量）
+       + 双线 = BEV / NEV 市占率（左轴，浮在柱顶之上）。柱高 = NEV 份额分子，量线自洽 */
+    const bevArr = rows.map(r=>r.bev||0), phevArr = rows.map(r=>r.phev||0), hevArr = rows.map(r=>r.hev||0), reevArr = rows.map(r=>r.reev||0);
+    const nevArr = rows.map((r,i)=>bevArr[i]+phevArr[i]+hevArr[i]+reevArr[i]);   /*V420 柱高含 REEV*/
+    const nevMax = Math.max.apply(null, nevArr.concat([1]));
+    const bB = mxNiceBand(nevMax);
+    const _nz = rows.flatMap(r=>[r.shrBev,r.shrNev]).filter(v=>v!=null&&isFinite(v));
+    const _nMax = _nz.length?Math.max.apply(null,_nz):1, _nMin = _nz.length?Math.min.apply(null,_nz):0;
+    const _nax = mxLineAxis(_nMin, _nMax, nevMax/bB.m, 0.16);
+    /*V419 逐点标值：own[i]=true → 该点本线更高 → 标签朝上。
+       BEV 与 NEV 分母不同会交叉，不能写死方向；相等时 NEV 上 / BEV 下（tie-break）。*/
+    const dlEvery = (own, color)=>({display:true, anchor:'end',
+      align:ctx=>{ const ch=ctx.chart, sc=ch.scales.y, v=ctx.dataset.data[ctx.dataIndex];
+        const up = own ? !!own[ctx.dataIndex] : true;
+        if(v==null||!isFinite(v)||!sc) return up?'top':'bottom';
+        const py=sc.getPixelForValue(v), H=12;
+        return up?(py-H<ch.chartArea.top?'bottom':'top'):(py+H>ch.chartArea.bottom?'top':'bottom'); },
+      clamp:true, clip:false, color:color, font:{size:8.5,weight:'bold'},
+      backgroundColor:'rgba(255,255,255,.78)', borderRadius:2, padding:1,
+      formatter:v=>(v==null||!isFinite(v))?null:v.toFixed(1)+'%'});
+    const _nbArr = rows.map(r=>r.shrNev), _bbArr = rows.map(r=>r.shrBev);
+    const OWN_NEV = _nbArr.map((v,i)=>{ const o=_bbArr[i]; return !(o!=null && v!=null && v<o); });
+    const OWN_BEV = _bbArr.map((v,i)=>{ const o=_nbArr[i]; return (o!=null && v!=null && v>o); });
+    destroyChart(pid+'-nev');
+    charts[pid+'-nev'] = new Chart(document.getElementById(pid+'-nev'), {
+      plugins:[mxBarMid],
+      data:{labels:labels, datasets:[
+        {type:'bar', label:'BEV', data:bevArr, yAxisID:'y2', stack:'nv', order:3,
+         backgroundColor:MKR_COLORS.bBev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+        {type:'bar', label:'PHEV', data:phevArr, yAxisID:'y2', stack:'nv', order:3,
+         backgroundColor:MKR_COLORS.bPhev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+        {type:'bar', label:'HEV', data:hevArr, yAxisID:'y2', stack:'nv', order:3, __light:true,
+         backgroundColor:MKR_COLORS.bHev, borderWidth:0, barPercentage:.74, categoryPercentage:.86},
+        {type:'bar', label:'REEV', data:reevArr, yAxisID:'y2', stack:'nv', order:3,
+         backgroundColor:MKR_COLORS.bReev, borderWidth:0, barPercentage:.74, categoryPercentage:.86, borderRadius:{topLeft:2,topRight:2}},
+        Object.assign(mkLine(T('mkt.mkrBevShr'), rows.map(r=>r.shrBev), MKR_COLORS.bev, [], 1, 'y'), {datalabels:dlEvery(OWN_BEV, MKR_COLORS.bev)}),
+        Object.assign(mkLine(T('mkt.mkrNevShr'), rows.map(r=>r.shrNev), MKR_COLORS.nev, [6,4], 2, 'y'), {datalabels:dlEvery(OWN_NEV, MKR_COLORS.nev)})
+      ]},
+      options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+        layout:{padding:{top:8, left:78, right:0}},   /*V419 与图A/展开表同栅格*/
+        plugins:{legend:{display:false},
+          tooltip:{callbacks:{label:c=>c.dataset.type==='bar'
+            ? c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')
+            : c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
+        scales:{
+          x:{offset:true, grid:{display:false}, border:{display:false},
+             ticks:{autoSkip:false, font:{size:9}, color:themeInk()}},
+          /*V419 去左右轴与横向网格线；柱量值走柱内标注*/
+          y:{position:'left', min:_nax.min, max:_nax.max, afterBuildTicks:a=>{ a.ticks=_nax.ticks.map(v=>({value:v})); },
+             ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}},
+          y2:{position:'right', beginAtZero:true, max:bB.m,
+             ticks:{display:false}, grid:{display:false}, border:{display:false}, afterFit:s=>{s.width=0}}
+        }}
+    });
+    /*V418 口径条 + 月度展开（展开 = 全市场 BEV / NEV 月销，即两条线的分母）*/
+    const scB = document.getElementById(pid+'-scB');
+    if(scB) scB.innerHTML = mxScopeHtml([
+      {lb:T('mkt.mxBrandNev'), v:LAST.nev, ex:'BEV '+fmt(LAST.bev)+' / PHEV '+fmt(LAST.phev)+' / HEV '+fmt(LAST.hev)+(LAST.reev>0?' / REEV '+fmt(LAST.reev):'')},
+      {lb:T('mkt.mxMktBev'), v:LAST.mBev}, {lb:T('mkt.mxMktNev'), v:LAST.mNev}], true);
+    const xpB = document.getElementById(pid+'-xpB');
+    if(xpB) xpB.innerHTML = mxToggleHtml(pid+'-xpb')
+      + mxTableHtml(pid+'-xpb', labels, [[T('mkt.mxMktBev'), rows.map(r=>r.mBev)],
+                                          [T('mkt.mxMktNev'), rows.map(r=>r.mNev)]]);
     /* 图A 下面板（V312）：车型堆叠柱 = 窗口累计 Top4 车型 + 其他；
        柱顶浅灰标签 = 该厂家本月总销量（挂在一条透明折线上，见 CHERY 集团模块同款做法） */
     const stk = mkrTopModels(mi, rows.map(r=>r.ym), T('mkt.other'));
@@ -12744,6 +13486,7 @@ function renderMktMakerCards(anchorYm){
       ])},
       options:{responsive:true, maintainAspectRatio:false,
         interaction:{mode:'index', intersect:false},
+        layout:{padding:{top:12}},      /*V418 修：最高柱的合计标签曾被画布顶边裁成半截*/
         plugins:{legend:{display:false},   /*V318 图例已搬进 h4 行（#...-legB）*/
           tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' '+T('mkt.cheryUnit')}}},
         scales:{x:Object.assign({stacked:true}, AXL()),
@@ -12819,7 +13562,7 @@ function renderMktMakerCards(anchorYm){
             tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':c.parsed.y.toFixed(1)+'%')}}},
           scales:{x:Object.assign({offset:true}, AXL()),
             y:{min:_bax[0], max:_bax[1], ticks:{font:{size:10}, callback:v=>(Math.round(v*10)/10)+'%', color:c=>c.tick&&c.tick.value<0?'#A93226':themeInk()}, grid:{color:themeGrid()},
-               title:{display:true, text:T(suf==='YoY'?'mkt.cheryYoyT':'mkt.cheryMomT'), font:{size:10}}}}
+               title:{display:false}}}
         }
       });
     };
@@ -12844,8 +13587,6 @@ function renderMktMakerCards(anchorYm){
         [T('mkt.cheryKYtdS'), fmt(w.ytd&&w.ytd.suv), '', subHtml(T('mkt.ksubYoy'), yoy.suv.ytd, subPct)],
         [T('mkt.cheryKYtdShrM'), ytdShr(w.ytd&&w.ytd.brand, w.ytd&&w.ytd.mkt), '', subHtml(T('mkt.ksubShr'), yoy.shrD.mkt, subPp)]
       ];
-      /*V330 YTD · 占 SUV 仅在有 SUV 的品牌显示（与最新月 · 占 SUV 同规则）；
-        分子 = 品牌自身 SUV 年度累计（suvB），与最新月口径一致*/
       if(hasSuv) cells.push([T('mkt.cheryKYtdShrS'), ytdShr(w.ytd&&w.ytd.suvB, w.ytd&&w.ytd.suv), '', subHtml(T('mkt.ksubShr'), yoy.shrD.suv, subPp)]);
       cells.push(
         [T('mkt.mkrKLastB'), fmt(LAST.sales), '', ''],
@@ -12854,7 +13595,12 @@ function renderMktMakerCards(anchorYm){
         [T('mkt.mkrKShrMkt'), LAST.shrMkt==null?'—':LAST.shrMkt.toFixed(1)+'%', '', '']
       );
       if(hasSuv) cells.push([T('mkt.mkrKShrSuv'), LAST.shrSuv==null?'—':LAST.shrSuv.toFixed(1)+'%', '', '']);
-      kEl.innerHTML = cells.map(c=>'<div class="ch-kpi'+(c[2]?(c[2]==='up'?' b-up':' b-dn'):'')+'"><div class="k">'+c[0]+'</div><div class="v'+(c[2]?' '+c[2]:'')+'">'+c[1]+'</div>'+(c[3]||'')+'</div>').join('');
+      /*V396 新能源两格：分子/分母小字直接给出，避免与「占大盘」混读；末位参数 = 额外样式类*/
+      cells.push([T('mkt.mkrKShrBev'), LAST.shrBev==null?'—':LAST.shrBev.toFixed(1)+'%', '',
+        '<div class="ksub"><span class="lb">'+fmt(LAST.bev)+'/'+fmt(LAST.mBev)+'</span></div>', 'newkv']);
+      cells.push([T('mkt.mkrKShrNev'), LAST.shrNev==null?'—':LAST.shrNev.toFixed(1)+'%', '',
+        '<div class="ksub"><span class="lb">'+fmt(LAST.nev)+'/'+fmt(LAST.mNev)+'</span></div>', 'newkv']);
+      kEl.innerHTML = cells.map(c=>'<div class="ch-kpi'+(c[2]?(c[2]==='up'?' b-up':' b-dn'):'')+(c[4]?' '+c[4]:'')+'"><div class="k">'+c[0]+'</div><div class="v'+(c[2]?' '+c[2]:'')+'">'+c[1]+'</div>'+(c[3]||'')+'</div>').join('');
     }
     const iEl = document.getElementById(pid+'-ins');
     if(iEl){
@@ -12867,6 +13613,13 @@ function renderMktMakerCards(anchorYm){
         .replace('{ss}', SUM('suv')>0?(SUM('suvB')/SUM('suv')*100).toFixed(1):'0') /*V309G 修复：分子=品牌 SUV*/
         .replace('{lm}', mkrLbl(LAST.ym)).replace('{lv}', fmt(LAST.sales))
         .replace('{ly}', pv(LAST.salesYoY)).replace('{lq}', pv(LAST.salesMoM));
+      /*V396 新能源洞察句（BEV / PHEV+HEV 分列，分母写进文案）*/
+      iEl.innerHTML += '<br>' + T('mkt.mkrInsNev')
+        .replace('{nv1}', fmt(SUM('bev'))).replace('{nv2}', fmt(SUM('nev')-SUM('bev')))
+        .replace('{nvs}', SUM('mNev')>0 ? ((SUM('nev')/SUM('mNev'))*100).toFixed(1) : '0')
+        .replace('{lm}', mkrLbl(LAST.ym))
+        .replace('{lb}', LAST.shrBev==null?'—':LAST.shrBev.toFixed(1))
+        .replace('{ln}', LAST.shrNev==null?'—':LAST.shrNev.toFixed(1));
     }
   }
 }
@@ -12916,6 +13669,7 @@ function renderMkt(){
   renderMktNevMaker(ymB1,ymB2,ymA1,ymA2);
   renderMktChery(ymB2);
   renderMktMakerCards(ymB2);
+  renderMktNevCmp(ymB2);
   // ⑤ Treemap 下钻提示（厂家→车型）
   const dh=document.getElementById('mkt-tree-hint');
   if(dh){ const ds=mslicerVals('mkt-maker'); dh.textContent = ds.length===1 ? T('mkt.drillOn').replace('{m}',DICT.maker[ds[0]]||'') : ''; }
@@ -12972,7 +13726,7 @@ function initMkt(){
   initDimSlicer('mkt-colour','colour',cap,renderMkt);
   initCtrySlicer('mkt-country', ()=>{ updateMakerSlicer('mkt-maker', mslicerVals('mkt-country'), renderMkt); renderMkt(); });
   initPriceSlicer('mkt-price',renderMkt);
-  NEV_FUELS=new Set(DICT.fuel.map((f,i)=>[f,i]).filter(([f])=>f==='HEV Hybrid'||f==='BEV Electric'||f==='PHEV Plug-in').map(([,i])=>i));
+  NEV_FUELS=new Set(DICT.fuel.map((f,i)=>[f,i]).filter(([f])=>!!nevKind(f)).map(([,i])=>i));   /*V420 含 REEV*/
   FUEL_CAT_OF=buildFuelCatMap();
   YM_SORTED=[...allYms].sort((a,b)=>a-b);
   const myEl=document.getElementById('mkt-year'); if(myEl) myEl.value='this'; // V88：默认=今年预设
@@ -13569,7 +14323,7 @@ var YTD_MONTHS = YMS.filter(function(y){ return Math.floor(y/100) === CUR_YEAR; 
 
 // NEV = HEV + BEV + PHEV（按 DICT.fuel 索引判定，与工具口径一致）
 var NEV_FUELS = {};
-DICT.fuel.forEach(function(f, i){ if (f === 'HEV Hybrid' || f === 'BEV Electric' || f === 'PHEV Plug-in') NEV_FUELS[i] = 1; });
+DICT.fuel.forEach(function(f, i){ if (nevKind(f)) NEV_FUELS[i] = 1; });   /*V420 含 REEV*/
 var FUEL_SHORT = {'ICE Petrol':'ICE','HEV Hybrid':'HEV','BEV Electric':'BEV','PHEV Plug-in':'PHEV','Diesel':'Diesel'};
 function fShort(f){ return FUEL_SHORT[f] || f.split(' ')[0]; }
 
