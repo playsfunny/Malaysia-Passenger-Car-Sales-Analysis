@@ -595,13 +595,13 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font
     <!--BEVHYB:START--><!--BEVHYB:END-->
     </section>
     <section>
-      <h2>十、车身类型：轿车稳在 56.6%，SUV 升至 29.2%</h2>
-      <div class="tbl chart-trend">
-        <div class="chart-hd"><span>车身类型月度份额变化（2026 年 1-10 月，百分比堆积）</span></div>
-        <div class="chart-box" style="height:320px"><canvas id="c-art-type"></canvas></div>
-      </div>
-      <p>轿车以 56.6% 的份额继续主导马来西亚市场（Axia、Bezza、Saga 等入门轿车贡献最大），较 9 月的 55.7% 回升 0.9 个百分点；SUV 升至 29.2%，MPV（含 VAN）9.4%，皮卡 4.9%。与去年同期相比，轿车（56.4%）基本持平，SUV 由 26.5% 提升 2.7 个百分点，MPV（11.9%）与皮卡（5.2%）收缩。自本工具 V276 起，VAN（厢式车）并入 MPV 统计口径，本表与交互式工具一致。</p>
-    </section>
+    <h2>十、车身类型：轿车 52.9%、SUV 32.8%</h2>
+    <div class="tbl chart-trend">
+      <div class="chart-hd"><span>车身类型月度份额变化（2026 年 1-10 月，百分比堆积）</span></div>
+      <div class="chart-box" style="height:320px"><canvas id="c-art-type"></canvas></div>
+    </div>
+    <p>轿车以 52.9% 的份额继续主导马来西亚市场（Axia、Bezza、Saga 等入门轿车贡献最大），较 9 月的 51.2% 回升 1.7 个百分点；SUV 32.8%（9 月 34.2%），MPV（含 VAN）9.4%（10.2%），皮卡 4.9%（4.4%）。与去年同期相比，轿车 55.2%、SUV 27.7%、MPV 11.9%、皮卡 5.2%；1-10 月累计口径：轿车 52.8%、SUV 32.7%、MPV 10.6%、皮卡 4.0%。自本工具 V276 起，VAN（厢式车）并入 MPV 统计口径；2026 年 12 月起车身分级改为逐行 MAA/REC 归正（与交互式工具「车身类型」图同源），四类合计恒等于当月总量 75,114 辆。前文按车身分列的车型榜仍按 <strong>JPJ 原始注册类型</strong>排序（与发布时一致），与本图的差额即被归正的跨型车型。</p>
+  </section>
     <section>
       <h2>十一、结论与展望</h2>
       <p>综合来看，2026 年 10 月马来西亚乘用车市场呈现三个明确趋势：一是<strong>同比转负但累计仍正</strong>，10 月 -7.9% 源于去年同期的全年最高基数与少 1 个工作日，1-10 月累计 +2.9% 仍高于去年同期，但增速已从 1-9 月的 +4.4% 收窄——全年追平 2025 年 870,337 辆需要 11-12 月月均 7.72 万辆，考虑去年 12 月的 96,970 辆年末冲量，这一目标处于可达区间；二是<strong>本土品牌内部此消彼长</strong>，Axia 以 8,035 辆年内首次夺冠，而 Saga 环比 -15.7%，Proton 靠 S70 的翻倍式放量把单月份额推到 25.3% 的年内新高，与 Perodua 的差距收窄至 9,641 辆；三是<strong>电动化的结构在换挡</strong>，BEV 份额从 9 月的 8.1% 回落至 6.1%，但 HEV+PHEV 合计从 3.5% 升至 6.7%，PHEV 由 e.MAS 7、Wey G9 Hi4 与 Jaecoo 系车型共同撑起——纯电的增长动能正在让渡给混动。</p>
@@ -653,13 +653,29 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font
   if(typeof Chart!=='undefined'){ try{ Chart.register(segLabelsPlugin); }catch(e){ console.warn('segLabelsPlugin register failed',e); } }
   function renderTrend(cvId, labels, datasets){
     var cv=document.getElementById(cvId); if(!cv||typeof Chart==='undefined') return;
+    var L=lang(), U=(L==='zh'?' 辆':' units');
+    var NUM=function(n){return Number(n).toLocaleString('en-US');};
+    // 每个系列另带一份绝对销量数组；tooltip 由 share 改为 share + 数量
+    var CNT=datasets.map(function(d){return d.cnt||[];});
     var ds2=datasets.map(function(d){return {label:d.label,data:d.data,backgroundColor:d.bg,borderWidth:0,stack:'s'};});
     new Chart(cv,{type:'bar',
       data:{labels:labels,datasets:ds2},
       options:{responsive:true,maintainAspectRatio:false,
+        interaction:{mode:'index',intersect:false},
         plugins:{
           legend:{position:'bottom',labels:{boxWidth:10,font:{size:10},color:'#4b5a54'}},
-          tooltip:{callbacks:{label:function(c){var v=c.parsed.y;return c.dataset.label+': '+v.toFixed(1)+'%';}}}
+          tooltip:{callbacks:{
+            label:function(c){
+              var v=c.parsed.y, n=(CNT[c.datasetIndex]||[])[c.dataIndex];
+              return c.dataset.label+': '+v.toFixed(1)+'%'+(typeof n==='number'?' · '+NUM(n)+U:'');
+            },
+            footer:function(items){
+              if(!items.length) return '';
+              var s=0;
+              for(var i=0;i<CNT.length;i++) s+=(CNT[i][items[0].dataIndex]||0);
+              return (L==='zh'?'当月合计 ':'Monthly total ')+NUM(s)+U;
+            }
+          }}
         },
         scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#4b5a54',font:{size:10}}},
                 y:{stacked:true,max:100,beginAtZero:true,grid:{color:'#eef1f0'},ticks:{color:'#4b5a54',font:{size:10},callback:function(v){return v+'%';}}}}
@@ -667,9 +683,9 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font
   }
   function initCharts(){
     var L=lang(), M=L==='zh'?["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月"]:["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
-    renderTrend('c-art-country', M, [{"label": "Germany", "data": [2.33, 2.49, 2.59, 2.23, 1.66, 1.74, 1.86, 1.68, 1.97, 1.84], "bg": "#5b5191"}, {"label": "Japan", "data": [19.14, 23.06, 28.44, 22.77, 25.82, 27.04, 26.24, 23.57, 25.01, 26.09], "bg": "#c0392b"}, {"label": "Malaysia", "data": [67.48, 65.32, 58.65, 64.31, 61.50, 58.91, 61.06, 64.14, 61.93, 63.53], "bg": "#2a9d8f"}, {"label": "China", "data": [9.40, 7.31, 8.32, 9.36, 9.76, 9.89, 9.03, 8.15, 8.72, 6.91], "bg": "#c39a45"}, {"label": "Others", "data": [1.66, 1.81, 2.00, 1.32, 1.26, 2.42, 1.81, 2.47, 2.36, 1.63], "bg": "#8a9791"}]);
-    renderTrend('c-art-fuel', M, [{"label": "ICE Petrol", "data": [83.57, 84.23, 82.45, 81.91, 80.25, 79.68, 79.63, 77.82, 79.61, 81.64], "bg": "#A8A29E"}, {"label": "HEV Hybrid", "data": [2.28, 2.38, 3.66, 3.74, 4.83, 4.77, 4.82, 4.40, 4.81, 4.66], "bg": "#469DAC"}, {"label": "BEV Electric", "data": [9.18, 6.41, 6.95, 7.57, 7.63, 8.52, 8.67, 11.43, 8.12, 6.12], "bg": "#16A34A"}, {"label": "PHEV Plug-in", "data": [0.96, 1.56, 2.40, 2.64, 2.94, 3.03, 2.23, 2.05, 2.52, 2.04], "bg": "#5B5191"}, {"label": "Diesel", "data": [4.03, 5.42, 4.54, 4.13, 4.34, 4.00, 4.65, 4.30, 4.94, 5.54], "bg": "#6B4226"}]);
-    renderTrend('c-art-type', M, [{"label": "SEDAN", "data": [62.00, 58.00, 55.40, 56.10, 54.41, 56.14, 56.35, 58.93, 55.75, 56.55], "bg": "#3a5f8a"}, {"label": "PICKUP", "data": [3.47, 4.74, 3.89, 3.51, 3.69, 3.42, 4.01, 3.76, 4.37, 4.93], "bg": "#a8585c"}, {"label": "SUV", "data": [24.72, 24.86, 29.80, 29.65, 31.62, 29.70, 28.40, 27.37, 29.74, 29.16], "bg": "#c4813c"}, {"label": "MPV", "data": [9.81, 12.39, 10.92, 10.73, 10.28, 10.73, 11.24, 9.94, 10.14, 9.36], "bg": "#4f8b6b"}]);
+    renderTrend('c-art-country', M, [{"label": "Germany", "data": [2.33, 2.49, 2.60, 2.23, 1.66, 1.76, 1.88, 1.68, 1.97, 1.84], "cnt": [1582, 1414, 1761, 1736, 1098, 1287, 1509, 1301, 1469, 1384], "bg": "#5b5191"}, {"label": "Japan", "data": [19.15, 23.07, 28.46, 22.82, 25.86, 27.17, 26.41, 23.69, 25.15, 26.19], "cnt": [13019, 13081, 19308, 17767, 17092, 19856, 21199, 18335, 18711, 19671], "bg": "#c0392b"}, {"label": "Malaysia", "data": [67.48, 65.31, 58.63, 64.27, 61.46, 58.79, 60.89, 64.03, 61.81, 63.44], "cnt": [45885, 37027, 39776, 50048, 40620, 42970, 48869, 49564, 45992, 47650], "bg": "#2a9d8f"}, {"label": "China", "data": [9.40, 7.31, 8.33, 9.36, 9.76, 9.87, 9.02, 8.14, 8.95, 7.00], "cnt": [6392, 4143, 5650, 7288, 6451, 7218, 7237, 6301, 6660, 5259], "bg": "#c39a45"}, {"label": "Others", "data": [1.64, 1.82, 1.98, 1.32, 1.26, 2.41, 1.80, 2.46, 2.12, 1.53], "cnt": [1124, 1027, 1352, 1031, 829, 1763, 1442, 1906, 1572, 1150], "bg": "#8a9791"}]);
+    renderTrend('c-art-fuel', M, [{"label": "ICE Petrol", "data": [83.57, 84.23, 82.45, 81.93, 80.26, 79.72, 79.69, 77.85, 79.64, 81.66], "cnt": [56827, 47752, 55943, 63796, 53045, 58270, 63952, 60261, 59252, 61340], "bg": "#A8A29E"}, {"label": "HEV Hybrid", "data": [2.27, 2.38, 3.66, 3.74, 4.83, 4.77, 4.81, 4.39, 4.76, 4.65], "cnt": [1547, 1349, 2482, 2914, 3192, 3486, 3862, 3401, 3544, 3495], "bg": "#469DAC"}, {"label": "BEV Electric", "data": [9.17, 6.41, 6.95, 7.57, 7.62, 8.50, 8.64, 11.41, 8.10, 6.11], "cnt": [6239, 3635, 4717, 5894, 5038, 6215, 6937, 8834, 6029, 4592], "bg": "#16A34A"}, {"label": "PHEV Plug-in", "data": [0.96, 1.56, 2.40, 2.63, 2.94, 3.02, 2.23, 2.05, 2.56, 2.03], "cnt": [650, 884, 1629, 2051, 1945, 2207, 1787, 1583, 1907, 1528], "bg": "#5B5191"}, {"label": "Diesel", "data": [4.03, 5.42, 4.53, 4.13, 4.34, 3.99, 4.63, 4.30, 4.94, 5.54], "cnt": [2739, 3072, 3076, 3215, 2870, 2916, 3718, 3328, 3672, 4159], "bg": "#6B4226"}]);
+    renderTrend('c-art-type', M, [{"label": "SEDAN", "data": [56.65, 54.41, 51.22, 52.97, 52.20, 52.91, 52.05, 51.65, 51.18, 52.85], "cnt": [38520, 30847, 34750, 41250, 34502, 38677, 41772, 39982, 38079, 39696], "bg": "#3a5f8a"}, {"label": "PICKUP", "data": [3.47, 4.74, 3.88, 3.51, 3.69, 3.42, 4.00, 3.75, 4.36, 4.92], "cnt": [2362, 2687, 2634, 2730, 2438, 2497, 3212, 2902, 3246, 3692], "bg": "#a8585c"}, {"label": "SUV", "data": [30.08, 28.45, 33.97, 32.76, 33.80, 32.84, 32.60, 34.58, 34.25, 32.82], "cnt": [20452, 16131, 23047, 25510, 22338, 24006, 26165, 26767, 25485, 24656], "bg": "#c4813c"}, {"label": "MPV", "data": [9.81, 12.40, 10.93, 10.76, 10.31, 10.83, 11.35, 10.02, 10.21, 9.41], "cnt": [6668, 7027, 7416, 8380, 6812, 7914, 9107, 7756, 7594, 7070], "bg": "#4f8b6b"}]);
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initCharts);}else{initCharts();}
 })();
